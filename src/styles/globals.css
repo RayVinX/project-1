@@ -836,15 +836,22 @@ html[lang="ar"] .statement-text {
 .editorial-card {
   position: relative;
   border: 1px solid var(--line);
-  background: rgba(12, 4, 7, 0.72);
-  backdrop-filter: blur(14px);
-  padding: clamp(24px, 3.2vw, 44px);
-  transition: border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.45s;
+  background: linear-gradient(155deg, rgba(16, 4, 8, 0.78) 0%, rgba(7, 4, 7, 0.88) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: clamp(22px, 3vw, 42px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(243, 236, 226, 0.06);
+  transition:
+    border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.45s,
+    box-shadow 0.45s;
 }
 
 .editorial-card:hover {
-  border-color: rgba(214, 178, 124, 0.65);
-  background: rgba(26, 4, 9, 0.84);
+  border-color: rgba(214, 178, 124, 0.68);
+  background: linear-gradient(155deg, rgba(30, 5, 11, 0.86) 0%, rgba(10, 4, 7, 0.92) 100%);
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.55), 0 0 28px rgba(214, 178, 124, 0.08);
 }
 
 .chip {
@@ -854,9 +861,10 @@ html[lang="ar"] .statement-text {
   gap: 8px;
   padding: 10px 16px;
   border: 1px solid var(--line);
-  background: rgba(5, 5, 7, 0.55);
+  background: rgba(5, 5, 7, 0.62);
+  backdrop-filter: blur(10px);
   color: var(--bone);
-  transition: border-color 0.4s, color 0.4s, background-color 0.4s;
+  transition: border-color 0.4s, color 0.4s, background-color 0.4s, transform 0.35s;
   white-space: nowrap;
 }
 
@@ -865,7 +873,7 @@ html[lang="ar"] .statement-text {
 .chip.is-active {
   border-color: var(--accent);
   color: var(--accent);
-  background-color: rgba(34, 5, 11, 0.65);
+  background-color: rgba(34, 5, 11, 0.74);
 }
 
 .chip i {
@@ -979,17 +987,25 @@ html[lang="ar"] .marquee__set span.o {
   align-items: center;
   flex-wrap: wrap;
   gap: 20px;
-  padding: 28px var(--gut) calc(var(--frame) + 64px);
+  padding: 28px 0 calc(var(--frame) + 32px);
   margin-top: clamp(60px, 10vh, 120px);
   border-top: 1px solid var(--line);
   color: var(--taupe);
 }
 
-.foot a:hover {
+.foot a:hover,
+.foot button:hover {
   color: var(--accent);
 }
 
-/* Responsive Breakpoints */
+/* View Transition Smoothing */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.42s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Responsive Breakpoints (1440x900 Desktop & 390x844 Mobile + RTL Parity) */
 @media (max-width: 1024px) {
   .hud__nav {
     display: none;
@@ -1002,29 +1018,60 @@ html[lang="ar"] .marquee__set span.o {
 
 @media (max-width: 860px) {
   :root {
-    --gut: 24px;
+    --gut: 20px;
+    --frame: 10px;
+  }
+  .page-section {
+    padding: calc(var(--frame) + 84px) var(--gut) calc(var(--frame) + 72px);
   }
   .hud__mark {
     top: 10px;
     inset-inline-start: 12px;
   }
   .hud__mark img {
-    height: 28px;
+    height: 26px;
   }
   .hud__tr {
     inset-inline-end: 8px;
     top: 10px;
-    gap: 10px;
+    gap: 8px;
   }
   .hud__chapter {
-    inset-inline-start: 16px;
-    bottom: 16px;
+    inset-inline-start: 14px;
+    bottom: 14px;
+    font-size: 10px;
+  }
+  .hud__subchapter {
+    display: none;
   }
   .hud__progress {
-    inset-inline-end: 16px;
-    bottom: 16px;
+    inset-inline-end: 14px;
+    bottom: 14px;
   }
   .menu__practices-grid {
     grid-template-columns: 1fr;
   }
+  .display-hero {
+    font-size: clamp(2.85rem, 11.5vw, 4.4rem);
+    line-height: 0.94;
+  }
+  html[lang="ar"] .display-hero {
+    font-size: clamp(2.45rem, 10vw, 3.8rem);
+    line-height: 1.26;
+  }
+  .display-lg {
+    font-size: clamp(2.15rem, 8.5vw, 3.6rem);
+  }
+  .chip {
+    padding: 8px 12px;
+    white-space: normal;
+  }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .grain,
+  .marquee__track {
+    animation: none !important;
+  }
+}
+
