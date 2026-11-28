@@ -7,10 +7,25 @@
   <meta name="description" content="SAWN (صَوْن) — one partner, complete business solutions. From business creation to transformation, growth and execution." />
   <meta name="theme-color" content="#050507" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23050507'/%3E%3Crect x='6.5' y='6.5' width='51' height='51' fill='none' stroke='%23D6B27C' stroke-opacity='.5'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-size='38' fill='%23D6B27C'%3ES%3C/text%3E%3C/svg%3E" />
-  <link rel="preload" as="image" href="/assets/img/sawn-logo-full.png" />
+  <link rel="preload" as="image" href="assets/img/sawn-logo-full.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>
+    // GitHub Pages SPA deep-link restoration (pairs with 404.html)
+    (function (l) {
+      if (l.search[1] === '/') {
+        var decoded = l.search
+          .slice(1)
+          .split('&')
+          .map(function (s) {
+            return s.replace(/~and~/g, '&');
+          })
+          .join('?');
+        window.history.replaceState(null, null, l.pathname.slice(0, -1) + decoded + l.hash);
+      }
+    })(window.location);
+  </script>
 </head>
 <body>
   <div id="root"></div>

@@ -132,7 +132,7 @@ export function CornerHud() {
           onClick={(e) => handleTransitionNav(e, '/')}
         >
           <img
-            src="/assets/img/sawn-logo.png"
+            src={`${import.meta.env.BASE_URL}assets/img/sawn-logo.png`}
             alt="SAWN — صَوْن"
             width={640}
             height={248}

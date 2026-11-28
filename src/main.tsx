@@ -11,21 +11,26 @@ import { LabPage } from './pages/LabPage';
 import { ContactPage } from './pages/ContactPage';
 import './styles/globals.css';
 
-const router = createBrowserRouter([
+const router = createBrowserRouter(
+  [
+    {
+      path: '/',
+      element: <App />,
+      children: [
+        { index: true, element: <HomePage /> },
+        { path: 'work', element: <WorkPage /> },
+        { path: 'work/:slug', element: <WorkDetailPage /> },
+        { path: 'craft', element: <CraftPage /> },
+        { path: 'lab', element: <LabPage /> },
+        { path: 'contact', element: <ContactPage /> },
+        { path: '*', element: <Navigate to="/" replace /> },
+      ],
+    },
+  ],
   {
-    path: '/',
-    element: <App />,
-    children: [
-      { index: true, element: <HomePage /> },
-      { path: 'work', element: <WorkPage /> },
-      { path: 'work/:slug', element: <WorkDetailPage /> },
-      { path: 'craft', element: <CraftPage /> },
-      { path: 'lab', element: <LabPage /> },
-      { path: 'contact', element: <ContactPage /> },
-      { path: '*', element: <Navigate to="/" replace /> },
-    ],
-  },
-]);
+    basename: import.meta.env.BASE_URL,
+  }
+);
 
 const rootEl = document.getElementById('root');
 if (rootEl) {

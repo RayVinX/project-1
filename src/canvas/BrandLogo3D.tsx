@@ -30,7 +30,7 @@ export function BrandLogo3D() {
   const ringOuterRef = useRef<THREE.Mesh>(null);
   const compassTicksRef = useRef<THREE.Group>(null);
 
-  const markTexture = useTexture('/assets/img/sawn-mark.png');
+  const markTexture = useTexture(`${import.meta.env.BASE_URL}assets/img/sawn-mark.png`);
 
   // Lock high-anisotropy filtering (16x) and sharp color space on sawn-mark.png
   useEffect(() => {
