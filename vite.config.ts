@@ -12,4 +12,16 @@ export default defineConfig({
     port: 4173,
     host: true,
   },
+  build: {
+    chunkSizeWarningLimit: 750,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          three: ['three'],
+          'r3f-drei': ['@react-three/fiber', '@react-three/drei'],
+          'gsap-lenis': ['gsap', 'lenis'],
+        },
+      },
+    },
+  },
 });
