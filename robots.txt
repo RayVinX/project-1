@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rayvinx.github.io/project-1/sitemap.xml
