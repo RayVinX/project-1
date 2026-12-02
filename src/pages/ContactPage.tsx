@@ -3,7 +3,6 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useSceneStore } from '../store/useSceneStore';
 import {
-  BRAND_ACCENT_HEX,
   CLIENT_PATHWAYS,
   CONTACT,
   ENGAGEMENT_MODELS,
@@ -16,7 +15,6 @@ import type { PracticeSlug } from '../types/architecture';
 
 export function ContactPage() {
   const lang = useSceneStore((s) => s.lang);
-  const beaconRippleTimestamp = useSceneStore((s) => s.beaconRippleTimestamp);
   const triggerBeaconRipple = useSceneStore((s) => s.triggerBeaconRipple);
   const setCursor = useSceneStore((s) => s.setCursor);
 
@@ -27,20 +25,18 @@ export function ContactPage() {
     'create',
   ]);
   const [briefNote, setBriefNote] = useState('');
-  const [pulseCount, setPulseCount] = useState(1);
+  const [summaryCopied, setSummaryCopied] = useState(false);
 
   const fireSignalPulse = () => {
     triggerBeaconRipple();
-    setPulseCount((c) => c + 1);
   };
 
-  const handleCopyPhone = async (phone: string) => {
-    fireSignalPulse();
+  const copyText = async (text: string) => {
     try {
-      await navigator.clipboard.writeText(phone);
+      await navigator.clipboard.writeText(text);
     } catch {
       const ta = document.createElement('textarea');
-      ta.value = phone;
+      ta.value = text;
       ta.setAttribute('readonly', '');
       ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0';
       document.body.appendChild(ta);
@@ -52,6 +48,11 @@ export function ContactPage() {
       }
       ta.remove();
     }
+  };
+
+  const handleCopyPhone = async (phone: string) => {
+    fireSignalPulse();
+    await copyText(phone);
     setCopiedPhone(phone);
     window.setTimeout(() => {
       setCopiedPhone((prev) => (prev === phone ? null : prev));
@@ -81,43 +82,43 @@ export function ContactPage() {
     ENGAGEMENT_MODELS.find((m) => m.slug === selectedModel) ??
     ENGAGEMENT_MODELS[0];
 
+  const summaryLine = [
+    activePathwayObj.title[lang],
+    activeModelObj.title[lang],
+    PRACTICES.filter((pr) => selectedPractices.includes(pr.slug))
+      .map((pr) => pr.shortName[lang])
+      .join(lang === 'ar' ? '، ' : ', '),
+  ].join(' · ');
+
+  const handleCopySummary = async () => {
+    fireSignalPulse();
+    await copyText(briefNote.trim() ? `${summaryLine}\n${briefNote.trim()}` : summaryLine);
+    setSummaryCopied(true);
+    window.setTimeout(() => setSummaryCopied(false), 1800);
+  };
+
   return (
     <div className="contact-route page-section">
-      {/* Header & Signal Beacon Status */}
-      <div
-        style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          flexWrap: 'wrap',
-          gap: '16px',
-        }}
-      >
-        <span className="label">{t(lang, 'con.label')}</span>
-        <span className="mono ltr" style={{ color: 'var(--accent)' }}>
-          Signal Beacon: 0.6 Hz · Pulses: {pulseCount.toString().padStart(2, '0')}{' '}
-          · uAccent: {BRAND_ACCENT_HEX}
-        </span>
-      </div>
+      <span className="label">{t(lang, 'con.label')}</span>
 
       {/* Monumental Display Headline */}
       <h1
         className="display-hero"
-        style={{ margin: '28px 0 48px' }}
+        style={{ margin: '24px 0 48px' }}
         aria-label={t(lang, 'con.giantAria')}
       >
         <span style={{ display: 'block' }}>{t(lang, 'con.giant.l1')}</span>
-        <span style={{ display: 'block', paddingInlineStart: '8vw' }}>
+        <span style={{ display: 'block' }}>
           <em>{t(lang, 'con.giant.l2')}</em>
         </span>
       </h1>
 
       {/* 3 Onboarding Steps */}
       <ol
+        className="reading-col"
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-          gap: '24px',
+          gap: '12px',
           borderTop: '1px solid var(--line)',
           paddingTop: '24px',
           marginBottom: '56px',
@@ -139,24 +140,10 @@ export function ContactPage() {
       </ol>
 
       {/* Direct Lines Ledger (Email + 2 Iraqi Direct Phones with Call & Copy Chips) */}
-      <section style={{ marginBottom: '56px' }}>
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'baseline',
-            flexWrap: 'wrap',
-            gap: '12px',
-            marginBottom: '18px',
-          }}
-        >
-          <span className="label">{t(lang, 'con.reach')}</span>
-          <span className="mono" style={{ color: 'var(--taupe)', fontSize: '10.5px' }}>
-            {lang === 'ar'
-              ? 'نسخ الرقم يطلق موجة إشارة ثلاثية الأبعاد'
-              : 'Copying or calling dispatches a 3D radial beacon shockwave'}
-          </span>
-        </div>
+      <section className="reading-col" style={{ marginBottom: '72px' }}>
+        <span className="label" style={{ marginBottom: '16px' }}>
+          {t(lang, 'con.reach')}
+        </span>
 
         <ul style={{ borderTop: '1px solid var(--line)' }}>
           {/* Email Row */}
@@ -178,15 +165,13 @@ export function ContactPage() {
               style={{
                 fontFamily: 'var(--serif)',
                 fontStyle: lang === 'ar' ? 'normal' : 'italic',
-                fontSize: 'clamp(1.4rem, 2.5vw, 2.2rem)',
-                color: 'var(--dim)',
+                fontSize: 'clamp(1.25rem, 2vw, 1.5rem)',
+                color: 'var(--taupe)',
               }}
             >
               {CONTACT.email || t(lang, 'con.pending')}
             </span>
-            <span className="mono" style={{ color: 'var(--dim)' }}>
-              {t(lang, 'con.pending')}
-            </span>
+            <span aria-hidden="true" />
           </li>
 
           {/* Phone Rows */}
@@ -215,13 +200,10 @@ export function ContactPage() {
                     gap: '10px',
                   }}
                 >
-                  <b
-                    className="ltr"
-                    style={{ color: 'var(--accent)', fontWeight: 400 }}
-                  >
-                    0{idx + 1}
-                  </b>
                   <span>{t(lang, 'con.phone')}</span>
+                  <b className="ltr" style={{ color: 'var(--accent)', fontWeight: 500 }}>
+                    {idx + 1}
+                  </b>
                 </span>
 
                 <a
@@ -230,7 +212,7 @@ export function ContactPage() {
                   className="ltr"
                   style={{
                     fontFamily: '"Instrument Serif", Georgia, serif',
-                    fontSize: 'clamp(1.85rem, 4vw, 3.8rem)',
+                    fontSize: 'clamp(1.75rem, 3vw, 2.5rem)',
                     lineHeight: 1.08,
                   }}
                   onClick={() => fireSignalPulse()}
@@ -243,13 +225,12 @@ export function ContactPage() {
                 <div style={{ display: 'flex', gap: '10px' }}>
                   <a
                     href={href}
-                    className="chip mono"
+                    className={idx === 0 ? 'btn-primary' : 'chip mono'}
                     onClick={() => fireSignalPulse()}
                     onPointerEnter={() => setCursor('hover', 'Call')}
                     onPointerLeave={() => setCursor('default')}
                   >
                     <span>{t(lang, 'con.call')}</span>
-                    <i>↗</i>
                   </a>
                   <button
                     type="button"
@@ -275,22 +256,18 @@ export function ContactPage() {
 
       {/* Interactive Scope & Pathway Signal Transmitter */}
       <section className="editorial-card">
-        <div
+        <h2
           style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            flexWrap: 'wrap',
-            gap: '16px',
+            fontFamily: 'var(--serif)',
+            fontWeight: 400,
+            fontSize: 'clamp(1.75rem, 3vw, 2.5rem)',
+            lineHeight: 1.1,
             paddingBottom: '20px',
             borderBottom: '1px solid var(--line)',
           }}
         >
-          <span className="label">{t(lang, 'con.scope.title')}</span>
-          <span className="mono ltr" style={{ color: 'var(--accent)' }}>
-            Beacon T-Stamp: {Math.round(beaconRippleTimestamp)}ms
-          </span>
-        </div>
+          {t(lang, 'con.scope.title')}
+        </h2>
 
         <div
           style={{
@@ -302,21 +279,13 @@ export function ContactPage() {
         >
           {/* 01. Select Client Pathway */}
           <div>
-            <span
-              className="mono"
-              style={{
-                color: 'var(--taupe)',
-                display: 'block',
-                marginBottom: '12px',
-              }}
-            >
-              {t(lang, 'con.scope.pathway')}
-            </span>
+            <span className="field-label">{t(lang, 'con.scope.pathway')}</span>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
               {CLIENT_PATHWAYS.map((p) => (
                 <button
                   key={p.id}
                   type="button"
+                  aria-pressed={selectedPathway === p.id}
                   className={`chip mono${
                     selectedPathway === p.id ? ' is-active' : ''
                   }`}
@@ -325,7 +294,6 @@ export function ContactPage() {
                     fireSignalPulse();
                   }}
                 >
-                  <span className="ltr">{p.numberLabel}</span>
                   <span>{p.title[lang]}</span>
                 </button>
               ))}
@@ -334,21 +302,13 @@ export function ContactPage() {
 
           {/* 02. Select Engagement Model */}
           <div>
-            <span
-              className="mono"
-              style={{
-                color: 'var(--taupe)',
-                display: 'block',
-                marginBottom: '12px',
-              }}
-            >
-              {t(lang, 'con.scope.model')}
-            </span>
+            <span className="field-label">{t(lang, 'con.scope.model')}</span>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
               {ENGAGEMENT_MODELS.map((m) => (
                 <button
                   key={m.slug}
                   type="button"
+                  aria-pressed={selectedModel === m.slug}
                   className={`chip mono${
                     selectedModel === m.slug ? ' is-active' : ''
                   }`}
@@ -357,7 +317,6 @@ export function ContactPage() {
                     fireSignalPulse();
                   }}
                 >
-                  <span className="ltr">{m.code}</span>
                   <span>{m.title[lang]}</span>
                 </button>
               ))}
@@ -366,16 +325,7 @@ export function ContactPage() {
 
           {/* 03. Primary Practice Focus */}
           <div>
-            <span
-              className="mono"
-              style={{
-                color: 'var(--taupe)',
-                display: 'block',
-                marginBottom: '12px',
-              }}
-            >
-              {t(lang, 'con.scope.practice')}
-            </span>
+            <span className="field-label">{t(lang, 'con.scope.practice')}</span>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
               {PRACTICES.map((pr) => {
                 const isSelected = selectedPractices.includes(pr.slug);
@@ -383,10 +333,10 @@ export function ContactPage() {
                   <button
                     key={pr.id}
                     type="button"
+                    aria-pressed={isSelected}
                     className={`chip mono${isSelected ? ' is-active' : ''}`}
                     onClick={() => togglePracticeFocus(pr.slug)}
                   >
-                    <span className="ltr">{pr.id}</span>
                     <span>{pr.shortName[lang]}</span>
                   </button>
                 );
@@ -408,37 +358,19 @@ export function ContactPage() {
           }}
         >
           <div>
-            <label
-              htmlFor="signal-brief-input"
-              className="mono"
-              style={{
-                color: 'var(--taupe)',
-                display: 'block',
-                marginBottom: '10px',
-              }}
-            >
-              {lang === 'ar'
-                ? '04. ملخص الفكرة أو التحدي (كل حرف يرسل نبضة للمجسّم)'
-                : '04. Operational Brief / Signal Modulation (Keystrokes pulse 3D Beacon)'}
+            <label htmlFor="brief-input" className="field-label">
+              {t(lang, 'con.scope.brief')}
             </label>
             <input
-              id="signal-brief-input"
+              id="brief-input"
               type="text"
+              className="text-input"
               value={briefNote}
               onChange={(e) => {
                 setBriefNote(e.target.value);
                 fireSignalPulse();
               }}
-              placeholder={t(lang, 'con.next.1')}
-              style={{
-                width: '100%',
-                padding: '12px 16px',
-                background: 'rgba(5, 5, 7, 0.72)',
-                border: '1px solid var(--line)',
-                color: 'var(--bone)',
-                fontFamily: 'var(--sans)',
-                fontSize: '14.5px',
-              }}
+              placeholder={t(lang, 'con.scope.briefPh')}
             />
           </div>
 
@@ -452,32 +384,27 @@ export function ContactPage() {
             }}
           >
             <div>
-              <span
-                className="mono"
-                style={{
-                  color: 'var(--accent)',
-                  display: 'block',
-                  marginBottom: '4px',
-                }}
-              >
+              <span className="field-label" style={{ marginBottom: '4px', color: 'var(--taupe)' }}>
                 {t(lang, 'con.scope.summary')}
               </span>
-              <p className="mono" style={{ color: 'var(--bone)', fontSize: '11.5px' }}>
-                {activePathwayObj.numberLabel} {activePathwayObj.title[lang]} ·{' '}
-                {activeModelObj.code} {activeModelObj.title[lang]} ·{' '}
-                {selectedPractices.length} {t(lang, 'prac.practice')}
-              </p>
+              <p style={{ color: 'var(--bone)', fontSize: '15px' }}>{summaryLine}</p>
             </div>
 
-            <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', alignItems: 'center' }}>
               <button
                 type="button"
-                className="chip is-active mono"
-                onClick={fireSignalPulse}
-                onPointerEnter={() => setCursor('hover', 'Play')}
+                className={`chip mono${summaryCopied ? ' is-active' : ''}`}
+                onClick={handleCopySummary}
+                onPointerEnter={() => setCursor('copy', 'Copy')}
                 onPointerLeave={() => setCursor('default')}
               >
-                <span>{t(lang, 'con.scope.pulse')} ◉</span>
+                {summaryCopied ? (
+                  <span>
+                    {t(lang, 'con.copied')} <i>✓</i>
+                  </span>
+                ) : (
+                  <span>{t(lang, 'con.scope.copy')}</span>
+                )}
               </button>
               <a
                 href={formatPhoneHref(CONTACT.phones[0])}
@@ -486,11 +413,14 @@ export function ContactPage() {
                 onPointerEnter={() => setCursor('hover', 'Call')}
                 onPointerLeave={() => setCursor('default')}
               >
-                <span>{t(lang, 'con.call')} 01 ↗</span>
+                <span>{t(lang, 'con.scope.pulse')}</span>
               </a>
             </div>
           </div>
         </div>
+        <p className="js-sr" aria-live="polite" style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clipPath: 'inset(50%)' }}>
+          {summaryCopied || copiedPhone ? t(lang, 'con.copiedSr') : ''}
+        </p>
       </section>
 
       <footer className="foot mono">
@@ -503,6 +433,7 @@ export function ContactPage() {
           <button
             type="button"
             className="mono"
+            style={{ color: 'var(--taupe)' }}
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             onPointerEnter={() => setCursor('hover', 'Top')}
             onPointerLeave={() => setCursor('default')}

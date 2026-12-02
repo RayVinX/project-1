@@ -142,12 +142,11 @@ export function WorkPage() {
     <div className="work-route page-section">
       {/* Ecosystem Header */}
       <div
+        className="reading-col"
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-          gap: '32px',
-          alignItems: 'end',
-          marginBottom: '44px',
+          gap: '24px',
+          marginBottom: '40px',
         }}
       >
         <div>
@@ -168,8 +167,10 @@ export function WorkPage() {
           <p
             style={{
               color: 'var(--taupe)',
-              fontSize: '15px',
-              marginBottom: '18px',
+              fontSize: '17px',
+              lineHeight: 1.55,
+              maxWidth: '52ch',
+              marginBottom: '16px',
             }}
           >
             {t(lang, 'prac.aside')}
@@ -187,11 +188,6 @@ export function WorkPage() {
             }}
           >
             <span style={{ color: 'var(--accent)' }}>{t(lang, 'prac.count')}</span>
-            <span className="ltr" style={{ color: 'var(--taupe)' }}>
-              Helix Ribbon Z-Scrub: {(scrollProgress * 100).toFixed(0)}% · Showing{' '}
-              {visibleDisciplineCount.toString().padStart(2, '0')} /{' '}
-              {ALL_DISCIPLINES.length}
-            </span>
           </div>
         </div>
       </div>
@@ -237,51 +233,12 @@ export function WorkPage() {
                 onPointerEnter={() => setCursor('hover', 'View')}
                 onPointerLeave={() => setCursor('default')}
               >
-                <span className="ltr" style={{ color: 'var(--accent)' }}>
-                  {p.id}
-                </span>
                 <span>{p.shortName[lang]}</span>
-                <span className="ltr" style={{ color: 'var(--taupe)' }}>
-                  (0{p.disciplines.length})
-                </span>
               </button>
             );
           })}
         </div>
 
-        {/* Quick 14-Discipline Ribbon Jump Index */}
-        <div
-          className="mono ltr"
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: '6px',
-            color: 'var(--taupe)',
-          }}
-        >
-          {ALL_DISCIPLINES.map((d) => {
-            const isMatchingFilter =
-              activeFilterPractice === 'all' ||
-              d.practiceSlug === activeFilterPractice;
-            return (
-              <Link
-                key={d.id}
-                to={`/work/${d.practiceSlug}`}
-                onClick={(e) => handleMorphToDetail(e, d.practiceSlug)}
-                title={d.title[lang]}
-                style={{
-                  padding: '3px 6px',
-                  border: '1px solid var(--line-soft)',
-                  fontSize: '10px',
-                  color: isMatchingFilter ? 'var(--accent)' : 'var(--dim)',
-                  background: 'rgba(5, 5, 7, 0.5)',
-                }}
-              >
-                {d.id}
-              </Link>
-            );
-          })}
-        </div>
       </div>
 
       {/* Practice Clusters & 14 Connected Disciplines */}
@@ -323,25 +280,11 @@ export function WorkPage() {
                     }}
                   >
                     <span className="mono ltr" style={{ color: 'var(--accent)' }}>
-                      {practice.id} — {t(lang, 'prac.fig')}{' '}
-                      {practice.figureCaption[lang]}
+                      {practice.id}
                     </span>
-                    <span
-                      className="mono ltr"
-                      style={{
-                        padding: '3px 10px',
-                        border: '1px solid var(--line)',
-                        color: 'var(--taupe)',
-                        fontSize: '10px',
-                      }}
-                    >
-                      0{practice.disciplines.length} {t(lang, 'prac.disciplines')}
-                    </span>
-                    <span
-                      className="mono"
-                      style={{ color: 'var(--taupe)', fontSize: '10.5px' }}
-                    >
-                      {practice.subtitle[lang]}
+                    <span className="mono" style={{ color: 'var(--taupe)' }}>
+                      {practice.subtitle[lang]} · {practice.disciplines.length}{' '}
+                      {t(lang, 'prac.disciplines')}
                     </span>
                   </div>
 
@@ -384,32 +327,14 @@ export function WorkPage() {
                   >
                     <Link
                       to={`/work/${practice.slug}`}
-                      className="chip is-active mono"
+                      className="link-quiet"
                       onClick={(e) => handleMorphToDetail(e, practice.slug)}
                       onPointerEnter={() => setCursor('view', 'Explore')}
                       onPointerLeave={() => setCursor('default')}
                     >
-                      <span>
-                        {t(lang, 'prac.inspect')} ({practice.id})
-                      </span>
-                      <i>↗</i>
+                      <span>{t(lang, 'prac.inspect')}</span>
+                      <span aria-hidden="true">{lang === 'ar' ? '←' : '→'}</span>
                     </Link>
-
-                    {matchingPathways.map((pw) => (
-                      <Link
-                        key={pw.id}
-                        to="/lab"
-                        className="chip mono"
-                        onClick={() => setActiveLabArtifactId(pw.id)}
-                        onPointerEnter={() => setCursor('hover', 'Inspect')}
-                        onPointerLeave={() => setCursor('default')}
-                      >
-                        <span className="ltr" style={{ color: 'var(--accent)' }}>
-                          {pw.numberLabel}
-                        </span>
-                        <span>{pw.title[lang]}</span>
-                      </Link>
-                    ))}
                   </div>
                 </div>
 
@@ -437,7 +362,7 @@ export function WorkPage() {
                       display: 'flex',
                       justifyContent: 'space-between',
                       marginTop: '8px',
-                      fontSize: '10px',
+                      fontSize: '12.5px',
                       color: 'var(--accent)',
                     }}
                   >
@@ -485,24 +410,6 @@ export function WorkPage() {
                           >
                             {disc.indexLabel}
                           </span>
-                          <button
-                            type="button"
-                            className="mono"
-                            style={{
-                              color: isExpanded
-                                ? 'var(--accent)'
-                                : 'var(--taupe)',
-                              fontSize: '10px',
-                            }}
-                            onClick={() =>
-                              setExpandedDisciplineId(
-                                isExpanded ? null : disc.id
-                              )
-                            }
-                          >
-                            {t(lang, 'prac.deliverables')} [
-                            {isExpanded ? '−' : '+'}]
-                          </button>
                         </div>
 
                         <h3
@@ -538,7 +445,8 @@ export function WorkPage() {
                           style={{
                             display: 'grid',
                             gap: '6px',
-                            fontSize: '13.5px',
+                            fontSize: '15px',
+                            lineHeight: 1.5,
                             color: 'rgba(243, 236, 226, 0.86)',
                           }}
                         >
@@ -548,25 +456,6 @@ export function WorkPage() {
                         </ul>
                       </div>
 
-                      <div style={{ marginTop: '16px' }}>
-                        <Link
-                          to={`/work/${practice.slug}`}
-                          className="mono"
-                          style={{
-                            color: 'var(--accent)',
-                            fontSize: '10.5px',
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            gap: '6px',
-                          }}
-                          onClick={(e) => handleMorphToDetail(e, practice.slug)}
-                          onPointerEnter={() => setCursor('view', 'Explore')}
-                          onPointerLeave={() => setCursor('default')}
-                        >
-                          <span>{t(lang, 'prac.inspect')}</span>
-                          <i>↗</i>
-                        </Link>
-                      </div>
                     </li>
                   );
                 })}

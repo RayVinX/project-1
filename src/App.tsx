@@ -46,8 +46,30 @@ export function App() {
     return () => window.clearTimeout(timer);
   }, [location.pathname, params.slug, setActiveRoute, setTransitionState]);
 
+  // The 3D piece leads at the top of each page, then recedes so copy stays readable.
+  useEffect(() => {
+    const root = document.documentElement;
+    let raf = 0;
+    const apply = () => {
+      raf = 0;
+      const k = Math.min(1, window.scrollY / (window.innerHeight * 0.6));
+      root.style.setProperty('--scene', (1 - k * 0.74).toFixed(3));
+    };
+    const onScroll = () => {
+      if (!raf) raf = window.requestAnimationFrame(apply);
+    };
+    apply();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (raf) window.cancelAnimationFrame(raf);
+    };
+  }, [location.pathname]);
+
   return (
-    <div className="sawn-shell">
+    <div className="sawn-shell" data-route={location.pathname === '/' ? 'home' : 'inner'}>
       <a className="skip mono" href="#main">
         {t(lang, 'skip')}
       </a>

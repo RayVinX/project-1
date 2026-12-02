@@ -108,9 +108,6 @@ export function CornerHud() {
     setCursor('default');
   };
 
-  const pctDisplay = `${Math.round(scrollProgress * 100)
-    .toString()
-    .padStart(3, '0')}%`;
 
   return (
     <>
@@ -240,9 +237,6 @@ export function CornerHud() {
         </div>
 
         <div className="hud__progress mono" aria-hidden="true">
-          <span className="ltr" style={{ fontSize: '10px', color: 'var(--accent)' }}>
-            {pctDisplay}
-          </span>
           <span className="hud__bar">
             <i
               style={{

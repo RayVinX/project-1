@@ -85,197 +85,6 @@ export function LabPage() {
 
   return (
     <div className="lab-route page-section">
-      {/* Interactive Physics Control Dock & Active Artifact Inspector HUD */}
-      <section className="editorial-card" style={{ marginBottom: '48px' }}>
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            flexWrap: 'wrap',
-            gap: '16px',
-            marginBottom: '20px',
-            paddingBottom: '16px',
-            borderBottom: '1px solid var(--line)',
-          }}
-        >
-          <div>
-            <span className="label">
-              {lang === 'ar'
-                ? 'مختبر الفيزياء التفاعلي — 07 نماذج'
-                : 'Tactile Physics Sandbox — 07 Artifacts'}
-            </span>
-          </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <span className="mono ltr" style={{ color: 'var(--accent)' }}>
-              Active ID: {activeLabArtifactId ?? 'P-01'} · uAccent:{' '}
-              {BRAND_ACCENT_HEX}
-            </span>
-            <button
-              type="button"
-              className="chip mono"
-              style={{ padding: '6px 12px', fontSize: '10.5px' }}
-              onClick={cycleNextArtifact}
-              onPointerEnter={() => setCursor('drag', 'Play')}
-              onPointerLeave={() => setCursor('default')}
-            >
-              <span>
-                {lang === 'ar' ? 'نبضة المجسّم التالي ↻' : 'Impulse Next Artifact ↻'}
-              </span>
-            </button>
-          </div>
-        </div>
-
-        {/* 7 Artifact Quick-Select Dock (3 Pathways + 4 Engagement Models) */}
-        <div
-          role="toolbar"
-          aria-label="Physics Sandbox Artifacts"
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: '8px',
-            marginBottom: '24px',
-          }}
-        >
-          {CLIENT_PATHWAYS.map((pw) => {
-            const isSelected = activeLabArtifactId === pw.id;
-            return (
-              <button
-                key={pw.id}
-                type="button"
-                className={`chip mono${isSelected ? ' is-active' : ''}`}
-                aria-pressed={isSelected}
-                onClick={() => setActiveLabArtifactId(pw.id)}
-                onPointerEnter={() => setCursor('view', 'Inspect')}
-                onPointerLeave={() => setCursor('default')}
-              >
-                <span className="ltr" style={{ color: 'var(--accent)' }}>
-                  {pw.id}
-                </span>
-                <span>{pw.title[lang]}</span>
-              </button>
-            );
-          })}
-
-          {ENGAGEMENT_MODELS.map((em) => {
-            const isSelected = activeLabArtifactId === em.slug;
-            return (
-              <button
-                key={em.slug}
-                type="button"
-                className={`chip mono${isSelected ? ' is-active' : ''}`}
-                aria-pressed={isSelected}
-                onClick={() => setActiveLabArtifactId(em.slug)}
-                onPointerEnter={() => setCursor('view', 'Inspect')}
-                onPointerLeave={() => setCursor('default')}
-              >
-                <span className="ltr" style={{ color: 'var(--accent)' }}>
-                  {em.code}
-                </span>
-                <span>{em.title[lang]}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Live Telemetry Readout of Currently Selected Artifact */}
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-            gap: '24px',
-            alignItems: 'center',
-            paddingTop: '16px',
-            borderTop: '1px solid var(--line-soft)',
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
-            {selectedPathway ? (
-              <div
-                style={{
-                  padding: '12px',
-                  border: '1px solid var(--accent-line)',
-                  background: 'rgba(5, 5, 7, 0.6)',
-                }}
-              >
-                <PathwayGlyphSvg glyph={selectedPathway.glyph} size={56} />
-              </div>
-            ) : (
-              <div
-                className="mono ltr"
-                style={{
-                  width: '80px',
-                  height: '80px',
-                  display: 'grid',
-                  placeItems: 'center',
-                  border: '1px solid var(--accent-line)',
-                  background: 'rgba(5, 5, 7, 0.6)',
-                  fontSize: '1.8rem',
-                  color: 'var(--accent)',
-                }}
-              >
-                {selectedModel?.code ?? 'A'}
-              </div>
-            )}
-
-            <div>
-              <span className="mono" style={{ color: 'var(--accent)' }}>
-                {selectedPathway
-                  ? t(lang, 'path.label')
-                  : t(lang, 'eng.label')}
-              </span>
-              <h2
-                style={{
-                  fontFamily: 'var(--serif)',
-                  fontSize: 'clamp(1.9rem, 3vw, 2.6rem)',
-                  fontWeight: 400,
-                  margin: '4px 0',
-                }}
-              >
-                {activeArtifactTitle}
-              </h2>
-              <p style={{ color: 'var(--taupe)', fontSize: '14.5px' }}>
-                {activeArtifactDescription}
-              </p>
-            </div>
-          </div>
-
-          <div>
-            <span
-              className="mono"
-              style={{
-                color: 'var(--taupe)',
-                display: 'block',
-                marginBottom: '10px',
-              }}
-            >
-              {t(lang, 'path.recommended')}
-            </span>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-              {activeRecommendedSlugs.map((slug) => {
-                const pr = getPracticeBySlug(slug);
-                if (!pr) return null;
-                return (
-                  <Link
-                    key={slug}
-                    to={`/work/${slug}`}
-                    className="chip mono"
-                    onPointerEnter={() => setCursor('view', 'Explore')}
-                    onPointerLeave={() => setCursor('default')}
-                  >
-                    <span className="ltr" style={{ color: 'var(--accent)' }}>
-                      {pr.id}
-                    </span>
-                    <span>{pr.title[lang]}</span>
-                    <i>↗</i>
-                  </Link>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* 03.1 — Three Client Pathways */}
       <section style={{ marginBottom: '72px' }}>
         <span className="label">{t(lang, 'path.label')}</span>
@@ -284,10 +93,10 @@ export function LabPage() {
           style={{ margin: '18px 0 14px' }}
           aria-label={t(lang, 'path.titleAria')}
         >
-          <span>{t(lang, 'path.title.l1')} </span>
-          <em>{t(lang, 'path.title.em')}</em>
+          <span style={{ display: 'block' }}>{t(lang, 'path.title.l1')}</span>
+          <em style={{ display: 'block' }}>{t(lang, 'path.title.em')}</em>
         </h1>
-        <p style={{ color: 'var(--taupe)', marginBottom: '36px' }}>
+        <p style={{ color: 'var(--taupe)', marginBottom: '40px', fontSize: '17px', maxWidth: '46ch' }}>
           {t(lang, 'lab.hint')}
         </p>
 
@@ -327,12 +136,6 @@ export function LabPage() {
                       style={{ color: 'var(--accent)', display: 'block' }}
                     >
                       {localizedNum}
-                    </span>
-                    <span
-                      className="mono ltr"
-                      style={{ color: 'var(--taupe)', fontSize: '10px' }}
-                    >
-                      GLYPH: {pathway.glyph.toUpperCase()}
                     </span>
                   </div>
                   <PathwayGlyphSvg glyph={pathway.glyph} />
@@ -387,7 +190,6 @@ export function LabPage() {
                           onPointerEnter={() => setCursor('view', 'Explore')}
                           onPointerLeave={() => setCursor('default')}
                         >
-                          <span className="ltr">{pr.id}</span>
                           <span>{pr.shortName[lang]}</span>
                         </Link>
                       );
@@ -463,21 +265,22 @@ export function LabPage() {
                   {model.description[lang]}
                 </p>
 
-                <div style={{ justifySelf: 'end' }}>
-                  <Link
-                    to="/contact"
-                    className="chip mono"
-                    onClick={(e) => e.stopPropagation()}
-                    onPointerEnter={() => setCursor('hover', 'Go')}
-                    onPointerLeave={() => setCursor('default')}
-                  >
-                    <span>{t(lang, 'nav.contact')} ↗</span>
-                  </Link>
-                </div>
               </li>
             );
           })}
         </ol>
+
+        <div className="hero-actions">
+          <Link
+            to="/contact"
+            className="btn-primary"
+            onPointerEnter={() => setCursor('hover', 'Go')}
+            onPointerLeave={() => setCursor('default')}
+          >
+            <span>{t(lang, 'hero.cta.contact')}</span>
+            <span aria-hidden="true">{lang === 'ar' ? '←' : '→'}</span>
+          </Link>
+        </div>
       </section>
     </div>
   );

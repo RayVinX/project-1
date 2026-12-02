@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useSceneStore } from '../store/useSceneStore';
 import {
-  BRAND_ACCENT_HEX,
   MANIFESTO_SEGMENTS,
   METHODOLOGY_STEPS,
   t,
@@ -18,8 +17,6 @@ export function CraftPage() {
   const setCursor = useSceneStore((s) => s.setCursor);
 
   const [manualOverride, setManualOverride] = useState(false);
-  const trackRef = useRef<HTMLDivElement | null>(null);
-  const isDraggingRef = useRef(false);
 
   // Sync scrollProgress into xrayCutLine when the user is scrolling without active manual drag override
   useEffect(() => {
@@ -27,40 +24,6 @@ export function CraftPage() {
       setXrayCutLine(scrollProgress);
     }
   }, [scrollProgress, manualOverride, setXrayCutLine]);
-
-  const updateCutFromPointer = (clientX: number) => {
-    const track = trackRef.current;
-    if (!track) return;
-    const rect = track.getBoundingClientRect();
-    const rawRatio = Math.max(
-      0,
-      Math.min(1, (clientX - rect.left) / Math.max(1, rect.width))
-    );
-    const normalized = dir === 'rtl' ? 1 - rawRatio : rawRatio;
-    setManualOverride(true);
-    setXrayCutLine(normalized);
-  };
-
-  const handleTrackPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    isDraggingRef.current = true;
-    e.currentTarget.setPointerCapture(e.pointerId);
-    updateCutFromPointer(e.clientX);
-  };
-
-  const handleTrackPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!isDraggingRef.current) return;
-    updateCutFromPointer(e.clientX);
-  };
-
-  const handleTrackPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!isDraggingRef.current) return;
-    isDraggingRef.current = false;
-    try {
-      e.currentTarget.releasePointerCapture(e.pointerId);
-    } catch {
-      // Ignore capture release error
-    }
-  };
 
   const effectiveProgress = Math.max(xrayCutLine, scrollProgress * 0.85);
 
@@ -75,16 +38,8 @@ export function CraftPage() {
 
   return (
     <div className="craft-route page-section">
-      {/* Header & Architectural Blueprint Meta */}
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-          gap: '32px',
-          alignItems: 'end',
-          marginBottom: '44px',
-        }}
-      >
+      {/* Header */}
+      <div className="reading-col" style={{ marginBottom: '40px' }}>
         <div>
           <span className="label">{t(lang, 'meth.label')}</span>
           <h1
@@ -93,40 +48,22 @@ export function CraftPage() {
           >
             {lang === 'ar' ? (
               <>
-                <span>تشخيص. تصميم. </span>
-                <em>تنفيذ وقياس.</em>
+                <span style={{ display: 'block' }}>تشخيص. تصميم.</span>
+                <em style={{ display: 'block' }}>تنفيذ وقياس.</em>
               </>
             ) : (
               <>
-                <span>Diagnose. Design. </span>
-                <em>Execute & Measure.</em>
+                <span style={{ display: 'block' }}>Diagnose. Design.</span>
+                <em style={{ display: 'block' }}>Execute &amp; Measure.</em>
               </>
             )}
           </h1>
         </div>
 
-        <div
-          className="mono"
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            flexWrap: 'wrap',
-            gap: '12px',
-            borderTop: '1px solid var(--line)',
-            paddingTop: '14px',
-            color: 'var(--taupe)',
-          }}
-        >
-          <span>{t(lang, 'meth.xray.label')}</span>
-          <span className="ltr" style={{ color: 'var(--accent)' }}>
-            uCutLine: {(xrayCutLine * 100).toFixed(0)}% · uAccent:{' '}
-            {BRAND_ACCENT_HEX}
-          </span>
-        </div>
       </div>
 
       {/* Interactive X-Ray Blueprint Cut Line Controller */}
-      <section className="editorial-card" style={{ marginBottom: '48px' }}>
+      <section className="editorial-card reading-col" style={{ marginBottom: '56px' }}>
         <div
           style={{
             display: 'flex',
@@ -137,102 +74,24 @@ export function CraftPage() {
             marginBottom: '14px',
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <span className="mono" style={{ color: 'var(--accent)' }}>
-              {t(lang, 'meth.xray.label')}
-            </span>
-            <span
-              className="mono"
-              style={{
-                padding: '3px 10px',
-                border: '1px solid var(--accent-line)',
-                color: 'var(--bone)',
-                fontSize: '10px',
-              }}
-            >
-              {activeLayerName}
-            </span>
-          </div>
-
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <span className="mono ltr" style={{ color: 'var(--accent)' }}>
-              uCutLine = {xrayCutLine.toFixed(2)} ({(xrayCutLine * 100).toFixed(0)}%)
-            </span>
-            {manualOverride && (
-              <button
-                type="button"
-                className="mono"
-                style={{
-                  color: 'var(--taupe)',
-                  textDecoration: 'underline',
-                  fontSize: '10px',
-                }}
-                onClick={() => setManualOverride(false)}
-              >
-                {lang === 'ar' ? 'مزامنة مع التمرير' : 'Sync to Scroll'}
-              </button>
-            )}
-          </div>
-        </div>
-
-        <p style={{ color: 'var(--taupe)', fontSize: '14px', marginBottom: '20px' }}>
-          {t(lang, 'meth.xray.hint')}
-        </p>
-
-        {/* Tactile Drag / Scrub X-Ray Chamber Bar */}
-        <div
-          ref={trackRef}
-          onPointerDown={handleTrackPointerDown}
-          onPointerMove={handleTrackPointerMove}
-          onPointerUp={handleTrackPointerUp}
-          onPointerEnter={() => setCursor('xray', 'Peel')}
-          onPointerLeave={() => setCursor('default')}
-          style={{
-            position: 'relative',
-            height: '44px',
-            border: '1px solid var(--line)',
-            background:
-              'linear-gradient(90deg, rgba(5,5,7,0.92) 0%, rgba(34,5,11,0.78) 50%, rgba(214,178,124,0.22) 100%)',
-            cursor: 'ew-resize',
-            userSelect: 'none',
-            touchAction: 'none',
-            marginBottom: '14px',
-            overflow: 'hidden',
-          }}
-        >
-          {/* Active X-Ray Peel Fill */}
-          <div
+          <h2
             style={{
-              position: 'absolute',
-              insetBlock: 0,
-              insetInlineStart: 0,
-              width: `${(xrayCutLine * 100).toFixed(1)}%`,
-              background:
-                'repeating-linear-gradient(90deg, rgba(214,178,124,0.12) 0px, rgba(214,178,124,0.12) 1px, transparent 1px, transparent 14px), rgba(214, 178, 124, 0.16)',
-              borderInlineEnd: '2px solid var(--accent)',
-              pointerEvents: 'none',
-            }}
-          />
-
-          {/* Laser Cut Line Handle */}
-          <div
-            className="mono ltr"
-            style={{
-              position: 'absolute',
-              top: '50%',
-              insetInlineStart: `clamp(26px, ${(xrayCutLine * 100).toFixed(1)}%, calc(100% - 26px))`,
-              transform: 'translate(-50%, -50%)',
-              padding: '4px 8px',
-              background: 'var(--accent)',
-              color: 'var(--obsidian)',
-              fontSize: '10px',
-              fontWeight: 600,
-              pointerEvents: 'none',
+              fontFamily: 'var(--serif)',
+              fontWeight: 400,
+              fontSize: 'clamp(1.5rem, 2.4vw, 2rem)',
+              lineHeight: 1.1,
             }}
           >
-            {(xrayCutLine * 100).toFixed(0)}%
-          </div>
+            {t(lang, 'meth.xray.label')}
+          </h2>
+          <span className="mono" style={{ color: 'var(--accent)' }} aria-live="polite">
+            {activeLayerName}
+          </span>
         </div>
+
+        <p style={{ color: 'var(--taupe)', fontSize: '15px', marginBottom: '20px', maxWidth: '60ch' }}>
+          {t(lang, 'meth.xray.hint')}
+        </p>
 
         {/* Native accessible range slider synchronized with drag bar */}
         <input
@@ -250,6 +109,7 @@ export function CraftPage() {
           onPointerLeave={() => setCursor('default')}
           style={{
             width: '100%',
+            height: '32px',
             accentColor: 'var(--accent)',
             cursor: 'ew-resize',
           }}
@@ -259,7 +119,7 @@ export function CraftPage() {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
+            gridTemplateColumns: 'repeat(3, 1fr)',
             gap: '12px',
             marginTop: '16px',
           }}
@@ -268,21 +128,18 @@ export function CraftPage() {
             {
               key: 'shell',
               label: t(lang, 'meth.xray.shell'),
-              spec: '0% — #050507 Obsidian Hull',
               target: 0.15,
               active: xrayCutLine < 0.34,
             },
             {
               key: 'wireframe',
               label: t(lang, 'meth.xray.wireframe'),
-              spec: '50% — #D6B27C Structural Lattice',
               target: 0.5,
               active: xrayCutLine >= 0.34 && xrayCutLine < 0.67,
             },
             {
               key: 'core',
               label: t(lang, 'meth.xray.core'),
-              spec: '100% — Volumetric Point Cloud Core',
               target: 0.92,
               active: xrayCutLine >= 0.67,
             },
@@ -292,9 +149,8 @@ export function CraftPage() {
               type="button"
               className={`chip mono${layer.active ? ' is-active' : ''}`}
               style={{
-                justifyContent: 'space-between',
+                justifyContent: 'center',
                 width: '100%',
-                padding: '10px 14px',
               }}
               onClick={() => {
                 setManualOverride(true);
@@ -304,9 +160,6 @@ export function CraftPage() {
               onPointerLeave={() => setCursor('default')}
             >
               <span>{layer.label}</span>
-              <span className="ltr" style={{ fontSize: '9.5px', color: 'var(--taupe)' }}>
-                {layer.spec}
-              </span>
             </button>
           ))}
         </div>
@@ -371,9 +224,6 @@ export function CraftPage() {
                     </h2>
                   </div>
 
-                  <span className="mono ltr" style={{ color: 'var(--taupe)', fontSize: '10px' }}>
-                    [{(minRange * 100).toFixed(0)}% – {(maxRange * 100).toFixed(0)}%]
-                  </span>
                 </div>
 
                 <p
@@ -392,25 +242,6 @@ export function CraftPage() {
 
         {/* Word-by-Word Illuminated Kinetic Manifesto */}
         <div className="editorial-card">
-          <div
-            className="mono"
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              color: 'var(--taupe)',
-              marginBottom: '20px',
-              paddingBottom: '12px',
-              borderBottom: '1px solid var(--line-soft)',
-            }}
-          >
-            <span>
-              {lang === 'ar' ? 'بيان التنفيذ والحوكمة' : 'Execution Manifesto'}
-            </span>
-            <span className="ltr" style={{ color: 'var(--accent)' }}>
-              Illumination: {Math.round(effectiveProgress * 100)}%
-            </span>
-          </div>
-
           <p
             style={{
               fontFamily: 'var(--serif)',

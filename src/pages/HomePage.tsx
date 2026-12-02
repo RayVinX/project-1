@@ -5,8 +5,6 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useSceneStore } from '../store/useSceneStore';
 import {
-  BRAND_ACCENT_HEX,
-  CLIENT_PATHWAYS,
   MARQUEE,
   PRACTICES,
   t,
@@ -23,7 +21,6 @@ export function HomePage() {
   const rootRef = useRef<HTMLDivElement | null>(null);
 
   const lang = useSceneStore((s) => s.lang);
-  const scrollProgress = useSceneStore((s) => s.scrollProgress);
   const prefersReducedMotion = useSceneStore((s) => s.prefersReducedMotion);
   const setScrollTelemetry = useSceneStore((s) => s.setScrollTelemetry);
   const setTransitionState = useSceneStore((s) => s.setTransitionState);
@@ -135,19 +132,16 @@ export function HomePage() {
   const pillars = [
     {
       roman: 'I.',
-      tag: lang === 'ar' ? 'الأفق الاستراتيجي' : 'Strategic Horizon',
       title: t(lang, 'about.vH'),
       body: t(lang, 'about.vP'),
     },
     {
       roman: 'II.',
-      tag: lang === 'ar' ? 'منهجية التسليم' : 'Delivery Mandate',
       title: t(lang, 'about.mH'),
       body: t(lang, 'about.mP'),
     },
     {
       roman: 'III.',
-      tag: lang === 'ar' ? 'التكامل التنفيذي' : 'Integrated Partner',
       title: t(lang, 'about.wH'),
       body: t(lang, 'about.wP'),
     },
@@ -190,74 +184,20 @@ export function HomePage() {
     },
   ];
 
-  const activeStageLabel =
-    scrollProgress < 0.25
-      ? lang === 'ar'
-        ? '01 / انبثاق الشعار المعماري (0%–25%)'
-        : '01 / Hero Emblem Emergence (0%–25%)'
-      : scrollProgress < 0.6
-      ? lang === 'ar'
-        ? '02 / تفكيك الحلقات والركائز الثلاث (25%–60%)'
-        : '02 / Z-Axis Rings & Three Pillars (25%–60%)'
-      : scrollProgress < 0.85
-      ? lang === 'ar'
-        ? '03 / هالة القيم والمنظومة (60%–85%)'
-        : '03 / Kinetic Values Halo (60%–85%)'
-      : lang === 'ar'
-      ? '04 / بوابة العبور إلى الممارسات (85%–100%)'
-      : '04 / Portal Zoom to /work (85%–100%)';
-
   return (
     <div ref={rootRef} className="home-route">
-      {/* CHAPTER 1 (0% - 25%): Pinned Kinetic Stage Hero */}
-      <section
-        className="page-section"
-        style={{
-          minHeight: '96vh',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'space-between',
-        }}
-      >
-        {/* Hero Meta Bar */}
-        <div
-          className="mono"
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            flexWrap: 'wrap',
-            gap: '16px',
-            color: 'var(--taupe)',
-            borderBottom: '1px solid var(--line)',
-            paddingBottom: '16px',
-          }}
-        >
-          <span>{t(lang, 'hero.m1')}</span>
-          <span>
-            <b
-              className="ar-word"
-              lang="ar"
-              style={{ color: 'var(--accent)', fontWeight: 400 }}
-            >
-              {t(lang, 'hero.m2.ar')}
-            </b>
-            &nbsp; <i>{t(lang, 'hero.m2.translit')}</i> — {t(lang, 'hero.m2.meaning')}
-          </span>
-          <span>{t(lang, 'hero.m3')}</span>
-        </div>
+      {/* Hero: headline, one line of support, one action */}
+      <section className="page-section hero-stage">
+        <div className="hero-headline">
+          <p className="label" style={{ marginBottom: '24px' }}>
+            <span>
+              <b className="ar-word" lang="ar" style={{ color: 'var(--accent)', fontWeight: 400, fontSize: '1.3em' }}>
+                {t(lang, 'hero.m2.ar')}
+              </b>
+              &nbsp; <i>{t(lang, 'hero.m2.translit')}</i> — {t(lang, 'hero.m2.meaning')}
+            </span>
+          </p>
 
-        {/* Monumental Masked Serif Headline + Stage Telemetry */}
-        <div
-          style={{
-            margin: 'auto 0',
-            paddingBlock: '48px',
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-            gap: '32px',
-            alignItems: 'end',
-          }}
-        >
           <h1 className="display-hero" aria-label={t(lang, 'hero.titleAria')}>
             <span className="hero-line-mask" style={{ display: 'block', overflow: 'hidden' }}>
               <span className="js-hero-line" style={{ display: 'block' }}>
@@ -267,18 +207,12 @@ export function HomePage() {
             {lang === 'en' ? (
               <>
                 <span className="hero-line-mask" style={{ display: 'block', overflow: 'hidden' }}>
-                  <span
-                    className="js-hero-line"
-                    style={{ display: 'block', paddingInlineStart: '0.55em' }}
-                  >
+                  <span className="js-hero-line" style={{ display: 'block' }}>
                     <em>{t(lang, 'hero.title.l2')}</em> {t(lang, 'hero.title.l3')}
                   </span>
                 </span>
                 <span className="hero-line-mask" style={{ display: 'block', overflow: 'hidden' }}>
-                  <span
-                    className="js-hero-line"
-                    style={{ display: 'block', paddingInlineStart: '0.2em' }}
-                  >
+                  <span className="js-hero-line" style={{ display: 'block' }}>
                     {t(lang, 'hero.title.l4')}
                   </span>
                 </span>
@@ -286,18 +220,12 @@ export function HomePage() {
             ) : (
               <>
                 <span className="hero-line-mask" style={{ display: 'block', overflow: 'hidden' }}>
-                  <span
-                    className="js-hero-line"
-                    style={{ display: 'block', paddingInlineStart: '0.55em' }}
-                  >
+                  <span className="js-hero-line" style={{ display: 'block' }}>
                     {t(lang, 'hero.title.l2')}
                   </span>
                 </span>
                 <span className="hero-line-mask" style={{ display: 'block', overflow: 'hidden' }}>
-                  <span
-                    className="js-hero-line"
-                    style={{ display: 'block', paddingInlineStart: '0.2em' }}
-                  >
+                  <span className="js-hero-line" style={{ display: 'block' }}>
                     <em>{t(lang, 'hero.title.l3')}</em>
                   </span>
                 </span>
@@ -305,100 +233,28 @@ export function HomePage() {
             )}
           </h1>
 
-          {/* 3D Kinetic Stage Telemetry Card */}
-          <aside
-            className="editorial-card"
-            style={{
-              maxWidth: '340px',
-              justifySelf: 'end',
-              padding: '20px 24px',
-            }}
-          >
-            <div
-              className="mono"
-              style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                color: 'var(--accent)',
-                marginBottom: '10px',
-              }}
-            >
-              <span>{t(lang, 'hero.fig')}</span>
-              <span className="ltr">uAccent: {BRAND_ACCENT_HEX}</span>
-            </div>
-            <p
-              className="mono"
-              style={{
-                color: 'var(--taupe)',
-                fontSize: '10.5px',
-                marginBottom: '12px',
-              }}
-            >
-              {activeStageLabel}
-            </p>
-            <div
-              className="mono ltr"
-              style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                fontSize: '10px',
-                color: 'var(--bone)',
-                borderTop: '1px solid var(--line-soft)',
-                paddingTop: '10px',
-              }}
-            >
-              <span>Z-Depth Orbit</span>
-              <span>{(scrollProgress * 100).toFixed(1)}%</span>
-            </div>
-          </aside>
-        </div>
+          <p className="hero-lede">{t(lang, 'hero.lede')}</p>
 
-        {/* Bottom Hero Lede + Dual Route CTAs */}
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'flex-end',
-            flexWrap: 'wrap',
-            gap: '24px',
-            borderTop: '1px solid var(--line)',
-            paddingTop: '20px',
-          }}
-        >
-          <p style={{ maxWidth: '44ch', color: 'var(--taupe)', fontSize: '15.5px' }}>
-            {t(lang, 'hero.lede')}
-          </p>
-
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+          <div className="hero-actions">
+            <Link
+              to="/contact"
+              className="btn-primary"
+              onClick={(e) => handlePortalJump(e, '/contact')}
+              onPointerEnter={() => setCursor('hover', 'Go')}
+              onPointerLeave={() => setCursor('default')}
+            >
+              <span>{t(lang, 'hero.cta.contact')}</span>
+              <span aria-hidden="true">{lang === 'ar' ? '←' : '→'}</span>
+            </Link>
             <Link
               to="/work"
-              className="chip mono"
+              className="link-quiet"
               onClick={(e) => handlePortalJump(e, '/work')}
               onPointerEnter={() => setCursor('view', 'Explore')}
               onPointerLeave={() => setCursor('default')}
             >
-              <span>{t(lang, 'hero.cta.work')}</span>
-              <i>↗</i>
+              {t(lang, 'hero.cta.work')}
             </Link>
-            <Link
-              to="/lab"
-              className="chip mono"
-              onClick={(e) => handlePortalJump(e, '/lab')}
-              onPointerEnter={() => setCursor('hover', 'Go')}
-              onPointerLeave={() => setCursor('default')}
-            >
-              <span>{t(lang, 'hero.cta.lab')}</span>
-              <i>↗</i>
-            </Link>
-            <span
-              className="mono"
-              style={{
-                color: 'var(--accent)',
-                paddingInlineStart: '12px',
-              }}
-            >
-              {t(lang, 'hero.scroll')} ↓
-            </span>
           </div>
         </div>
       </section>
@@ -460,20 +316,9 @@ export function HomePage() {
               >
                 {pillar.roman}
               </span>
-              <div
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                }}
-              >
-                <span className="mono ltr" style={{ color: 'var(--accent)' }}>
-                  {pillar.roman}
-                </span>
-                <span className="mono" style={{ color: 'var(--taupe)', fontSize: '10px' }}>
-                  {pillar.tag}
-                </span>
-              </div>
+              <span className="mono ltr" style={{ color: 'var(--accent)' }}>
+                {pillar.roman}
+              </span>
               <h3
                 style={{
                   fontFamily: 'var(--serif)',
@@ -596,7 +441,7 @@ export function HomePage() {
                 }}
               >
                 <span className="mono ltr" style={{ color: 'var(--accent)' }}>
-                  {p.id} — {p.figureCaption[lang]}
+                  {p.id}
                 </span>
                 <span className="mono ltr" style={{ color: 'var(--taupe)' }}>
                   0{p.disciplines.length} {t(lang, 'prac.disciplines')}
@@ -630,7 +475,7 @@ export function HomePage() {
                   alignItems: 'center',
                 }}
               >
-                <span className="mono" style={{ color: 'var(--bone)', fontSize: '10.5px' }}>
+                <span className="mono" style={{ color: 'var(--bone)', fontSize: '12.5px' }}>
                   {p.subtitle[lang]}
                 </span>
                 <span className="mono" style={{ color: 'var(--accent)' }}>
@@ -669,52 +514,26 @@ export function HomePage() {
             </p>
           </div>
 
-          <div
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '16px',
-              alignItems: 'flex-start',
-            }}
-          >
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
-              {CLIENT_PATHWAYS.map((pw) => (
-                <Link
-                  key={pw.id}
-                  to="/lab"
-                  className="chip mono"
-                  onClick={(e) => handlePortalJump(e, '/lab')}
-                  onPointerEnter={() => setCursor('view', 'Inspect')}
-                  onPointerLeave={() => setCursor('default')}
-                >
-                  <span className="ltr" style={{ color: 'var(--accent)' }}>
-                    {pw.numberLabel}
-                  </span>
-                  <span>{pw.title[lang]}</span>
-                </Link>
-              ))}
-            </div>
-
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '8px' }}>
-              <Link
-                to="/work"
-                className="chip is-active mono"
-                onClick={(e) => handlePortalJump(e, '/work')}
-                onPointerEnter={() => setCursor('view', 'Explore')}
-                onPointerLeave={() => setCursor('default')}
-              >
-                <span>{t(lang, 'hero.cta.work')} →</span>
-              </Link>
-              <Link
-                to="/craft"
-                className="chip mono"
-                onClick={(e) => handlePortalJump(e, '/craft')}
-                onPointerEnter={() => setCursor('hover', 'Go')}
-                onPointerLeave={() => setCursor('default')}
-              >
-                <span>{t(lang, 'meth.label')} ↗</span>
-              </Link>
-            </div>
+          <div className="hero-actions" style={{ marginTop: 0 }}>
+            <Link
+              to="/lab"
+              className="btn-primary"
+              onClick={(e) => handlePortalJump(e, '/lab')}
+              onPointerEnter={() => setCursor('view', 'Explore')}
+              onPointerLeave={() => setCursor('default')}
+            >
+              <span>{t(lang, 'home.cta.paths')}</span>
+              <span aria-hidden="true">{lang === 'ar' ? '←' : '→'}</span>
+            </Link>
+            <Link
+              to="/craft"
+              className="link-quiet"
+              onClick={(e) => handlePortalJump(e, '/craft')}
+              onPointerEnter={() => setCursor('hover', 'Go')}
+              onPointerLeave={() => setCursor('default')}
+            >
+              {t(lang, 'home.cta.method')}
+            </Link>
           </div>
         </div>
       </section>
