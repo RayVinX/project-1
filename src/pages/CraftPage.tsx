@@ -39,7 +39,7 @@ export function CraftPage() {
   return (
     <div className="craft-route page-section">
       {/* Header */}
-      <div className="reading-col" style={{ marginBottom: '40px' }}>
+      <div className="reading-col m-hero" style={{ marginBottom: '40px' }}>
         <div>
           <span className="label">{t(lang, 'meth.label')}</span>
           <h1
@@ -89,7 +89,7 @@ export function CraftPage() {
           </span>
         </div>
 
-        <p style={{ color: 'var(--taupe)', fontSize: '15px', marginBottom: '20px', maxWidth: '60ch' }}>
+        <p style={{ color: 'var(--taupe)', fontSize: '18px', marginBottom: '20px', maxWidth: '60ch' }}>
           {t(lang, 'meth.xray.hint')}
         </p>
 
@@ -230,7 +230,7 @@ export function CraftPage() {
                   style={{
                     color: 'var(--taupe)',
                     marginTop: '10px',
-                    fontSize: '15px',
+                    fontSize: '18px',
                   }}
                 >
                   {step.description[lang]}

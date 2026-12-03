@@ -136,7 +136,7 @@ export function WorkDetailPage() {
 
       {/* Asymmetric Split-Screen Hero & Deep-Dive Column */}
       <div
-        className="work-detail-split"
+        className="work-detail-split m-hero"
         style={{
           display: 'grid',
           minHeight: '52vh',
@@ -155,7 +155,7 @@ export function WorkDetailPage() {
           <p
             style={{
               color: 'var(--taupe)',
-              fontSize: '17px',
+              fontSize: '20px',
               maxWidth: '46ch',
               marginBottom: '32px',
             }}
@@ -272,7 +272,7 @@ export function WorkDetailPage() {
                 >
                   {t(lang, 'prac.deliverables')}
                 </span>
-                <ul style={{ display: 'grid', gap: '8px', fontSize: '15px', lineHeight: 1.5 }}>
+                <ul style={{ display: 'grid', gap: '8px', fontSize: '18px', lineHeight: 1.5 }}>
                   {disc.deliverables[lang].map((d, i) => (
                     <li
                       key={i}
@@ -282,7 +282,7 @@ export function WorkDetailPage() {
                         alignItems: 'baseline',
                       }}
                     >
-                      <span className="mono ltr" style={{ color: 'var(--accent)', fontSize: '12.5px' }}>
+                      <span className="mono ltr" style={{ color: 'var(--accent)', fontSize: '15px' }}>
                         0{i + 1}
                       </span>
                       <span>{d}</span>

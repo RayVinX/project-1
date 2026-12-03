@@ -152,7 +152,7 @@ export function WorkPage() {
             {t(lang, 'prac.title.l2')} <em>{t(lang, 'prac.title.em')}</em>
           </span>
         </h1>
-        <p style={{ color: 'var(--taupe)', fontSize: '17px', lineHeight: 1.55, maxWidth: '50ch' }}>
+        <p style={{ color: 'var(--taupe)', fontSize: '20px', lineHeight: 1.55, maxWidth: '50ch' }}>
           {t(lang, 'prac.aside')}
         </p>
       </div>
@@ -187,22 +187,31 @@ export function WorkPage() {
                 <span aria-hidden="true">{lang === 'ar' ? '←' : '→'}</span>
               </Link>
             </div>
-            <p style={{ color: 'var(--taupe)', fontSize: '16px', maxWidth: '50ch', marginBottom: '32px' }}>
+            <p className="block-body" style={{ maxWidth: '50ch', marginBottom: '32px' }}>
               {practice.description[lang]}
             </p>
 
-            <ol className="row-list">
+            <div className="accordion">
               {practice.disciplines.map((disc) => (
-                <li key={disc.id}>
-                  <span className="row-num ltr">{disc.id}</span>
-                  <h3 className="row-title" style={{ fontSize: 'clamp(1.375rem, 2vw, 1.75rem)' }}>
-                    {disc.title[lang]}
-                  </h3>
-                  <p className="row-body">{disc.summary[lang]}</p>
-                  <span aria-hidden="true" />
-                </li>
+                <details key={disc.id}>
+                  <summary>
+                    <span className="row-num ltr" style={{ color: 'var(--accent)' }}>
+                      {disc.id}
+                    </span>
+                    <h3 className="acc-title">{disc.title[lang]}</h3>
+                    <span className="acc-sum" style={{ color: 'var(--taupe)' }}>
+                      {disc.summary[lang]}
+                    </span>
+                    <span className="acc-icon" aria-hidden="true" />
+                  </summary>
+                  <ul className="acc-body">
+                    {disc.deliverables[lang].map((item, i) => (
+                      <li key={i}>{item}</li>
+                    ))}
+                  </ul>
+                </details>
               ))}
-            </ol>
+            </div>
           </section>
         ))}
       </div>

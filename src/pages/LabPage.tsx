@@ -97,7 +97,7 @@ export function LabPage() {
           <span style={{ display: 'block' }}>{t(lang, 'path.title.l1')}</span>
           <em style={{ display: 'block' }}>{t(lang, 'path.title.em')}</em>
         </h1>
-        <p style={{ color: 'var(--taupe)', marginBottom: '40px', fontSize: '17px', maxWidth: '46ch' }}>
+        <p style={{ color: 'var(--taupe)', marginBottom: '40px', fontSize: '20px', maxWidth: '46ch' }}>
           {t(lang, 'lab.hint')}
         </p>
         </div>
@@ -156,7 +156,7 @@ export function LabPage() {
                 <p
                   style={{
                     color: 'var(--taupe)',
-                    fontSize: '15px',
+                    fontSize: '18px',
                     marginBottom: '22px',
                   }}
                 >
@@ -248,7 +248,7 @@ export function LabPage() {
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: '18px' }}>
                   <span
                     className="mono ltr"
-                    style={{ color: 'var(--accent)', fontSize: '15px' }}
+                    style={{ color: 'var(--accent)', fontSize: '18px' }}
                   >
                     {model.code}
                   </span>
@@ -263,7 +263,7 @@ export function LabPage() {
                   </h3>
                 </div>
 
-                <p style={{ color: 'var(--taupe)', fontSize: '15px' }}>
+                <p style={{ color: 'var(--taupe)', fontSize: '18px' }}>
                   {model.description[lang]}
                 </p>
 

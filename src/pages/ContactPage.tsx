@@ -1,6 +1,5 @@
 // src/pages/ContactPage.tsx
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 import { useSceneStore } from '../store/useSceneStore';
 import {
   CONTACT,
@@ -56,6 +55,7 @@ export function ContactPage() {
 
   return (
     <div className="contact-route page-section">
+      <div className="page-hero">
       <span className="label">{t(lang, 'con.label')}</span>
 
       {/* Monumental Display Headline */}
@@ -69,6 +69,7 @@ export function ContactPage() {
           <em>{t(lang, 'con.giant.l2')}</em>
         </span>
       </h1>
+      </div>
 
       {/* 3 Onboarding Steps */}
       <ol
@@ -89,7 +90,7 @@ export function ContactPage() {
             <span className="mono ltr" style={{ color: 'var(--accent)' }}>
               {step.num}
             </span>
-            <p style={{ color: 'var(--taupe)', fontSize: '15px' }}>
+            <p style={{ color: 'var(--taupe)', fontSize: '18px' }}>
               {step.text}
             </p>
           </li>
@@ -215,25 +216,6 @@ export function ContactPage() {
         {copiedPhone ? t(lang, 'con.copiedSr') : ''}
       </p>
 
-      <footer className="foot mono">
-        <span>{t(lang, 'foot.1')}</span>
-        <span>{t(lang, 'foot.2')}</span>
-        <div style={{ display: 'flex', gap: '18px', alignItems: 'center' }}>
-          <Link to="/work" style={{ color: 'var(--taupe)' }}>
-            {t(lang, 'nav.work')}
-          </Link>
-          <button
-            type="button"
-            className="mono"
-            style={{ color: 'var(--taupe)' }}
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            onPointerEnter={() => setCursor('hover', 'Top')}
-            onPointerLeave={() => setCursor('default')}
-          >
-            {t(lang, 'foot.top')}
-          </button>
-        </div>
-      </footer>
     </div>
   );
 }

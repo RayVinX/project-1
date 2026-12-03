@@ -185,7 +185,7 @@ export function IndexOverlay() {
                       <span className="mono ltr" style={{ color: 'var(--accent)' }}>
                         {p.id} · {p.shortName[lang]}
                       </span>
-                      <span className="mono ltr" style={{ color: 'var(--taupe)', fontSize: '12.5px' }}>
+                      <span className="mono ltr" style={{ color: 'var(--taupe)', fontSize: '15px' }}>
                         0{p.disciplines.length} {t(lang, 'prac.disciplines')}
                       </span>
                     </div>
@@ -221,7 +221,7 @@ export function IndexOverlay() {
                     key={pathway.id}
                     to="/lab"
                     className="chip mono"
-                    style={{ padding: '6px 12px', fontSize: '12.5px' }}
+                    style={{ padding: '6px 12px', fontSize: '15px' }}
                     onClick={(e) =>
                       handleIndexNavigate(e, '/lab', () =>
                         setActiveLabArtifactId(pathway.id)

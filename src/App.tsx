@@ -7,6 +7,8 @@ import { useScrollVelocity } from './hooks/useScrollVelocity';
 import { PersistentCanvas } from './canvas/PersistentCanvas';
 import { CornerHud } from './components/CornerHud';
 import { IndexOverlay } from './components/IndexOverlay';
+import { SiteFooter } from './components/SiteFooter';
+import { MobileCta } from './components/MobileCta';
 import { t } from './data/i18n';
 import type { PracticeSlug, RoutePath } from './types/architecture';
 
@@ -79,6 +81,8 @@ export function App() {
       <main id="main" className="route-stage">
         <Outlet />
       </main>
+      <SiteFooter />
+      <MobileCta />
     </div>
   );
 }

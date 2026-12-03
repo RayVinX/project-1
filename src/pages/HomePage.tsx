@@ -5,6 +5,12 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useSceneStore } from '../store/useSceneStore';
 import {
+  CLIENT_PATHWAYS,
+  CONTACT,
+  formatPhoneDisplay,
+  formatPhoneHref,
+  MARQUEE,
+  METHODOLOGY_STEPS,
   PRACTICES,
   t,
 } from '../data/i18n';
@@ -217,20 +223,8 @@ export function HomePage() {
         <div className="cols-3" style={{ marginTop: '72px' }}>
           {pillars.map((pillar) => (
             <article key={pillar.roman} className="editorial-card js-pillar-card">
-              <h3
-                style={{
-                  fontFamily: 'var(--serif)',
-                  fontSize: 'clamp(1.75rem, 2.4vw, 2.25rem)',
-                  fontWeight: 400,
-                  lineHeight: 1.1,
-                  marginBottom: '12px',
-                }}
-              >
-                {pillar.title}
-              </h3>
-              <p style={{ color: 'var(--taupe)', fontSize: '16px', maxWidth: '34ch' }}>
-                {pillar.body}
-              </p>
+              <h3 className="block-title">{pillar.title}</h3>
+              <p className="block-body">{pillar.body}</p>
             </article>
           ))}
         </div>
@@ -254,7 +248,12 @@ export function HomePage() {
             >
               <span className="row-num ltr">{p.id}</span>
               <h3 className="row-title">{p.title[lang]}</h3>
-              <p className="row-body">{p.description[lang]}</p>
+              <div className="row-body">
+                <p>{p.description[lang]}</p>
+                <p className="tag-line">
+                  {p.disciplines.map((d) => d.title[lang]).join(lang === 'ar' ? ' · ' : ' · ')}
+                </p>
+              </div>
               <span className="row-arrow" aria-hidden="true">
                 {lang === 'ar' ? '←' : '→'}
               </span>
@@ -263,11 +262,78 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Closing action */}
+      {/* How we work */}
       <section className="page-section">
-        <h2 className="display-lg" aria-label={t(lang, 'path.titleAria')}>
-          <span style={{ display: 'block' }}>{t(lang, 'path.title.l1')}</span>
-          <em style={{ display: 'block' }}>{t(lang, 'path.title.em')}</em>
+        <span className="label">{t(lang, 'meth.label')}</span>
+        <h2 className="section-title">
+          {t(lang, 'home.method.title.l1')} <em>{t(lang, 'home.method.title.em')}</em>
+        </h2>
+        <ol className="cols-4">
+          {METHODOLOGY_STEPS.map((step) => (
+            <li key={step.number}>
+              <span className="step-num ltr" aria-hidden="true">
+                {step.number}
+              </span>
+              <h3 className="block-title">{step.word[lang]}</h3>
+              <p className="block-body">{step.description[lang]}</p>
+            </li>
+          ))}
+        </ol>
+        <div className="hero-actions">
+          <Link to="/craft" className="link-quiet" onClick={(e) => handlePortalJump(e, '/craft')}>
+            <span>{t(lang, 'home.cta.method')}</span>
+            <span aria-hidden="true">{lang === 'ar' ? '←' : '→'}</span>
+          </Link>
+        </div>
+      </section>
+
+      {/* Pathways */}
+      <section className="page-section">
+        <span className="label">{t(lang, 'path.label')}</span>
+        <h2 className="section-title" aria-label={t(lang, 'path.titleAria')}>
+          {t(lang, 'path.title.l1')} <em>{t(lang, 'path.title.em')}</em>
+        </h2>
+        <div className="cols-3">
+          {CLIENT_PATHWAYS.map((pw) => (
+            <article key={pw.id} className="editorial-card">
+              <h3 className="block-title">{pw.title[lang]}</h3>
+              <p className="block-body">{pw.description[lang]}</p>
+              <p className="tag-line">
+                {pw.recommendedPractices
+                  .map((slug) => PRACTICES.find((p) => p.slug === slug)?.shortName[lang])
+                  .filter(Boolean)
+                  .join(' · ')}
+              </p>
+            </article>
+          ))}
+        </div>
+        <div className="hero-actions">
+          <Link to="/lab" className="link-quiet" onClick={(e) => handlePortalJump(e, '/lab')}>
+            <span>{t(lang, 'home.cta.paths')}</span>
+            <span aria-hidden="true">{lang === 'ar' ? '←' : '→'}</span>
+          </Link>
+        </div>
+      </section>
+
+      {/* Values */}
+      <section className="page-section">
+        <span className="label" style={{ marginBottom: '24px' }}>
+          {t(lang, 'home.values.label')}
+        </span>
+        <p className="values-line" aria-label={t(lang, 'about.values')}>
+          {MARQUEE[lang].map((word) => (
+            <span key={word} aria-hidden="true">
+              {word}
+            </span>
+          ))}
+        </p>
+      </section>
+
+      {/* Closing action */}
+      <section className="page-section" style={{ paddingBottom: '120px' }}>
+        <h2 className="display-lg">
+          <span style={{ display: 'block' }}>{t(lang, 'home.close.l1')}</span>
+          <em style={{ display: 'block' }}>{t(lang, 'home.close.em')}</em>
         </h2>
         <div className="hero-actions">
           <Link
@@ -278,9 +344,9 @@ export function HomePage() {
             <span>{t(lang, 'hero.cta.contact')}</span>
             <span aria-hidden="true">{lang === 'ar' ? '←' : '→'}</span>
           </Link>
-          <Link to="/lab" className="link-quiet" onClick={(e) => handlePortalJump(e, '/lab')}>
-            {t(lang, 'home.cta.paths')}
-          </Link>
+          <a className="link-quiet ltr" dir="ltr" href={formatPhoneHref(CONTACT.phones[0])}>
+            {formatPhoneDisplay(CONTACT.phones[0])}
+          </a>
         </div>
       </section>
     </div>
