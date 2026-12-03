@@ -111,14 +111,6 @@ export function CornerHud() {
 
   return (
     <>
-      <div className="grain" aria-hidden="true" />
-      <div className="frame" aria-hidden="true">
-        <i />
-        <i />
-        <i />
-        <i />
-      </div>
-
       <header className="hud">
         <Link
           to="/"
@@ -217,34 +209,6 @@ export function CornerHud() {
           </button>
         </div>
 
-        <div className="hud__chapter mono" aria-live="polite">
-          <span className="roll ltr">
-            <span className="js-chapter-num">{activeChapter.num}</span>
-          </span>
-          <span className="hud__dim">&nbsp;/ 05 —&nbsp;</span>
-          <span className="roll">
-            <span>{t(lang, activeChapter.labelKey)}</span>
-          </span>
-          {activeRoute === '/work/:slug' && activePractice && (
-            <span className="hud__subchapter">
-              &nbsp;·&nbsp;
-              <b className="ltr" style={{ color: 'var(--accent)', fontWeight: 400 }}>
-                {activePractice.id}
-              </b>{' '}
-              {activePractice.shortName[lang]}
-            </span>
-          )}
-        </div>
-
-        <div className="hud__progress mono" aria-hidden="true">
-          <span className="hud__bar">
-            <i
-              style={{
-                transform: `scaleX(${Math.max(0.02, scrollProgress).toFixed(4)})`,
-              }}
-            />
-          </span>
-        </div>
       </header>
     </>
   );

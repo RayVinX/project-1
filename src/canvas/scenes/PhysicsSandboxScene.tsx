@@ -160,8 +160,8 @@ const FLOOR_FRAGMENT_SHADER = /* glsl */ `
     // Soft radial vignette fade into #050507 obsidian
     float edgeFade = 1.0 - smoothstep(0.28, 0.96, radialDist);
 
-    vec3 obsidian = vec3(0.0196, 0.0196, 0.0275);
-    vec3 heritageWine = vec3(0.1333, 0.0196, 0.0431);
+    vec3 obsidian = vec3(0.039, 0.039, 0.043);
+    vec3 heritageWine = vec3(0.075, 0.075, 0.08);
     vec3 baseTone = mix(obsidian, heritageWine, 0.28 + 0.15 * sin(uTime * 0.4));
 
     float accentStrength = (grid + ringWave + pointerField + abs(uVelocity) * 0.25) * edgeFade;
@@ -536,31 +536,7 @@ export function PhysicsSandboxScene() {
 
   return (
     <group ref={chamberRef}>
-      {/* Ambient Harmonic Shader Floor Grid morphed by selected artifact's energy frequency */}
-      <mesh
-        position={[0, -1.85, -0.4]}
-        rotation={[-Math.PI / 2, 0, 0]}
-        receiveShadow={false}
-      >
-        <planeGeometry args={[14, 10, 1, 1]} />
-        <shaderMaterial
-          vertexShader={FLOOR_VERTEX_SHADER}
-          fragmentShader={FLOOR_FRAGMENT_SHADER}
-          uniforms={floorUniforms}
-          transparent
-          depthWrite={false}
-        />
-      </mesh>
 
-      {/* Architectural Containment Ring Halo */}
-      <mesh position={[0, 0.25, -0.6]} rotation={[Math.PI * 0.12, 0, 0]}>
-        <torusGeometry args={[3.25, 0.008, 12, 120]} />
-        <meshBasicMaterial
-          color={BRAND_ACCENT_HEX}
-          transparent
-          opacity={0.28}
-        />
-      </mesh>
 
       {/* 1. P-01 (Launch / إطلاق): Extruded 3D pyramid apex artifact with brushed-gold #D6B27C wireframe cage */}
       <group
@@ -583,15 +559,6 @@ export function PhysicsSandboxScene() {
           />
         </mesh>
         {/* Outer precision brushed-gold wireframe cage */}
-        <mesh scale={1.24}>
-          <coneGeometry args={[0.68, 1.3, 4]} />
-          <meshStandardMaterial
-            color={BRAND_ACCENT_HEX}
-            wireframe
-            emissive={BRAND_ACCENT_HEX}
-            emissiveIntensity={0.35}
-          />
-        </mesh>
         {/* Floating apex beacon ring */}
         <mesh position={[0, 0.72, 0]} rotation={[Math.PI / 2, 0, 0]}>
           <torusGeometry args={[0.22, 0.015, 12, 32]} />
@@ -626,7 +593,7 @@ export function PhysicsSandboxScene() {
         <mesh rotation={[Math.PI / 2, Math.PI / 4, 0]}>
           <torusGeometry args={[0.48, 0.065, 20, 56]} />
           <meshPhysicalMaterial
-            color="#22050B"
+            color="#121214"
             emissive={BRAND_ACCENT_HEX}
             emissiveIntensity={0.18}
             transmission={0.78}
@@ -674,15 +641,6 @@ export function PhysicsSandboxScene() {
               />
             </mesh>
             {/* Glowing #D6B27C --accent wireframe edge */}
-            <mesh rotation={[0, Math.PI / 4, 0]} scale={1.04}>
-              <coneGeometry args={[0.58, 0.42, 4, 1, true]} />
-              <meshStandardMaterial
-                color={BRAND_ACCENT_HEX}
-                wireframe
-                emissive={BRAND_ACCENT_HEX}
-                emissiveIntensity={0.55}
-              />
-            </mesh>
           </group>
         ))}
       </group>
@@ -705,15 +663,6 @@ export function PhysicsSandboxScene() {
             clearcoat={0.7}
           />
         </mesh>
-        <mesh scale={1.12}>
-          <dodecahedronGeometry args={[0.42, 0]} />
-          <meshStandardMaterial
-            color={BRAND_ACCENT_HEX}
-            wireframe
-            emissive={BRAND_ACCENT_HEX}
-            emissiveIntensity={0.32}
-          />
-        </mesh>
       </group>
 
       {/* 5. Engagement Model B (Advisory + Supervision): Precision polyhedral obsidian-and-gold orbital satellite */}
@@ -728,7 +677,7 @@ export function PhysicsSandboxScene() {
         <mesh>
           <icosahedronGeometry args={[0.44, 0]} />
           <meshPhysicalMaterial
-            color="#1A0409"
+            color="#121214"
             metalness={0.84}
             roughness={0.2}
             clearcoat={0.65}
@@ -764,15 +713,6 @@ export function PhysicsSandboxScene() {
             clearcoat={0.6}
           />
         </mesh>
-        <mesh rotation={[0, Math.PI / 4, 0]} scale={1.18}>
-          <boxGeometry args={[0.58, 0.58, 0.58]} />
-          <meshStandardMaterial
-            color={BRAND_ACCENT_HEX}
-            wireframe
-            emissive={BRAND_ACCENT_HEX}
-            emissiveIntensity={0.38}
-          />
-        </mesh>
       </group>
 
       {/* 7. Engagement Model — (Commercial Models): Precision polyhedral obsidian-and-gold orbital satellite */}
@@ -790,15 +730,6 @@ export function PhysicsSandboxScene() {
             color="#050507"
             metalness={0.86}
             roughness={0.22}
-          />
-        </mesh>
-        <mesh rotation={[Math.PI / 2, 0, Math.PI / 4]}>
-          <tetrahedronGeometry args={[0.46, 0]} />
-          <meshStandardMaterial
-            color={BRAND_ACCENT_HEX}
-            wireframe
-            emissive={BRAND_ACCENT_HEX}
-            emissiveIntensity={0.42}
           />
         </mesh>
         <mesh rotation={[Math.PI / 4, Math.PI / 4, 0]}>

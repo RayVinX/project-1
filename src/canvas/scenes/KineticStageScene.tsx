@@ -187,75 +187,6 @@ export function KineticStageScene() {
         <BrandLogo3D />
       </Suspense>
 
-      {/* Three Architectural Pillar Monoliths (I. Vision, II. Mission, III. Why SAWN) */}
-      <group ref={pillarsGroupRef}>
-        {PILLAR_SPECS.map((spec, idx) => (
-          <group
-            key={spec.id}
-            ref={(el) => {
-              pillarMeshRefs.current[idx] = el;
-            }}
-            position={[
-              Math.sin(spec.baseAngle) * spec.baseRadius,
-              spec.baseY,
-              Math.cos(spec.baseAngle) * spec.baseRadius - 1.15,
-            ]}
-          >
-            {/* Obsidian & Frosted-Glass Structural Column */}
-            <mesh>
-              <boxGeometry args={[0.62, spec.height, 0.24]} />
-              <shaderMaterial
-                vertexShader={ACCENT_VERTEX_SHADER}
-                fragmentShader={ACCENT_FRAGMENT_SHADER}
-                uniforms={pillarUniforms}
-                transparent
-              />
-            </mesh>
-
-            {/* Precision Brushed-Gold Architectural Wireframe Cage */}
-            <mesh>
-              <boxGeometry args={[0.66, spec.height + 0.06, 0.28]} />
-              <meshBasicMaterial
-                color={BRAND_ACCENT_HEX}
-                wireframe
-                transparent
-                opacity={0.42}
-              />
-            </mesh>
-
-            {/* Top & Bottom Gold Capstone Plates */}
-            <mesh position={[0, spec.height * 0.5 + 0.04, 0]}>
-              <boxGeometry args={[0.72, 0.025, 0.32]} />
-              <meshPhysicalMaterial
-                color={BRAND_ACCENT_HEX}
-                metalness={0.9}
-                roughness={0.2}
-                clearcoat={0.7}
-              />
-            </mesh>
-            <mesh position={[0, -spec.height * 0.5 - 0.04, 0]}>
-              <boxGeometry args={[0.72, 0.025, 0.32]} />
-              <meshPhysicalMaterial
-                color={BRAND_ACCENT_HEX}
-                metalness={0.9}
-                roughness={0.2}
-                clearcoat={0.7}
-              />
-            </mesh>
-
-            {/* Vertical Pillar Index Bars (I, II, III) */}
-            {Array.from({ length: idx + 1 }, (_, barIdx) => {
-              const offset = (barIdx - idx * 0.5) * 0.11;
-              return (
-                <mesh key={barIdx} position={[offset, 0, 0.145]}>
-                  <boxGeometry args={[0.032, spec.height * 0.55, 0.018]} />
-                  <meshBasicMaterial color={BRAND_ACCENT_HEX} />
-                </mesh>
-              );
-            })}
-          </group>
-        ))}
-      </group>
 
       {/* Kinetic Values Orbital Halo (60%–85%: Trust · Clarity · Accountability · Innovation) */}
       <group ref={valuesHaloRef} rotation={[0.4887, 0, 0]}>
@@ -270,11 +201,6 @@ export function KineticStageScene() {
           />
         </mesh>
 
-        {/* Outer Fine Hairline Meridian Ring */}
-        <mesh>
-          <torusGeometry args={[3.28, 0.006, 16, 160]} />
-          <meshBasicMaterial color={BRAND_ACCENT_HEX} transparent opacity={0.45} />
-        </mesh>
 
         {/* 4 Octahedral Value Beacons around the Halo Perimeter */}
         {valueOrbitalAngles.map((angle, idx) => (
@@ -292,34 +218,11 @@ export function KineticStageScene() {
                 clearcoat={0.8}
               />
             </mesh>
-            <mesh>
-              <octahedronGeometry args={[0.16, 0]} />
-              <meshBasicMaterial color={BRAND_ACCENT_HEX} wireframe transparent opacity={0.55} />
-            </mesh>
           </group>
         ))}
       </group>
 
-      {/* Architectural Ground Horizon Reference Ring */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -2.15, 0]}>
-        <ringGeometry args={[2.1, 2.125, 128]} />
-        <meshBasicMaterial color={BRAND_ACCENT_HEX} transparent opacity={0.34} side={THREE.DoubleSide} />
-      </mesh>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -2.15, 0]}>
-        <ringGeometry args={[3.45, 3.465, 128]} />
-        <meshBasicMaterial color={BRAND_ACCENT_HEX} transparent opacity={0.18} side={THREE.DoubleSide} />
-      </mesh>
 
-      {/* Subtle --accent (#D6B27C) Particle Dust Field */}
-      <points ref={particlesRef} geometry={particleGeometry}>
-        <pointsMaterial
-          color={BRAND_ACCENT_HEX}
-          size={0.032}
-          sizeAttenuation
-          transparent
-          opacity={0.58}
-        />
-      </points>
     </group>
   );
 }

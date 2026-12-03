@@ -3,15 +3,11 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useSceneStore } from '../store/useSceneStore';
 import {
-  CLIENT_PATHWAYS,
   CONTACT,
-  ENGAGEMENT_MODELS,
   formatPhoneDisplay,
   formatPhoneHref,
-  PRACTICES,
   t,
 } from '../data/i18n';
-import type { PracticeSlug } from '../types/architecture';
 
 export function ContactPage() {
   const lang = useSceneStore((s) => s.lang);
@@ -19,13 +15,6 @@ export function ContactPage() {
   const setCursor = useSceneStore((s) => s.setCursor);
 
   const [copiedPhone, setCopiedPhone] = useState<string | null>(null);
-  const [selectedPathway, setSelectedPathway] = useState(CLIENT_PATHWAYS[0].id);
-  const [selectedModel, setSelectedModel] = useState(ENGAGEMENT_MODELS[0].slug);
-  const [selectedPractices, setSelectedPractices] = useState<PracticeSlug[]>([
-    'create',
-  ]);
-  const [briefNote, setBriefNote] = useState('');
-  const [summaryCopied, setSummaryCopied] = useState(false);
 
   const fireSignalPulse = () => {
     triggerBeaconRipple();
@@ -59,43 +48,11 @@ export function ContactPage() {
     }, 1800);
   };
 
-  const togglePracticeFocus = (slug: PracticeSlug) => {
-    fireSignalPulse();
-    setSelectedPractices((prev) =>
-      prev.includes(slug)
-        ? prev.length > 1
-          ? prev.filter((s) => s !== slug)
-          : prev
-        : [...prev, slug]
-    );
-  };
-
   const onboardingSteps = [
     { num: '01', text: t(lang, 'con.next.1') },
     { num: '02', text: t(lang, 'con.next.2') },
     { num: '03', text: t(lang, 'con.next.3') },
   ];
-
-  const activePathwayObj =
-    CLIENT_PATHWAYS.find((p) => p.id === selectedPathway) ?? CLIENT_PATHWAYS[0];
-  const activeModelObj =
-    ENGAGEMENT_MODELS.find((m) => m.slug === selectedModel) ??
-    ENGAGEMENT_MODELS[0];
-
-  const summaryLine = [
-    activePathwayObj.title[lang],
-    activeModelObj.title[lang],
-    PRACTICES.filter((pr) => selectedPractices.includes(pr.slug))
-      .map((pr) => pr.shortName[lang])
-      .join(lang === 'ar' ? '، ' : ', '),
-  ].join(' · ');
-
-  const handleCopySummary = async () => {
-    fireSignalPulse();
-    await copyText(briefNote.trim() ? `${summaryLine}\n${briefNote.trim()}` : summaryLine);
-    setSummaryCopied(true);
-    window.setTimeout(() => setSummaryCopied(false), 1800);
-  };
 
   return (
     <div className="contact-route page-section">
@@ -254,174 +211,9 @@ export function ContactPage() {
         </ul>
       </section>
 
-      {/* Interactive Scope & Pathway Signal Transmitter */}
-      <section className="editorial-card">
-        <h2
-          style={{
-            fontFamily: 'var(--serif)',
-            fontWeight: 400,
-            fontSize: 'clamp(1.75rem, 3vw, 2.5rem)',
-            lineHeight: 1.1,
-            paddingBottom: '20px',
-            borderBottom: '1px solid var(--line)',
-          }}
-        >
-          {t(lang, 'con.scope.title')}
-        </h2>
-
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-            gap: '28px',
-            marginTop: '24px',
-          }}
-        >
-          {/* 01. Select Client Pathway */}
-          <div>
-            <span className="field-label">{t(lang, 'con.scope.pathway')}</span>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-              {CLIENT_PATHWAYS.map((p) => (
-                <button
-                  key={p.id}
-                  type="button"
-                  aria-pressed={selectedPathway === p.id}
-                  className={`chip mono${
-                    selectedPathway === p.id ? ' is-active' : ''
-                  }`}
-                  onClick={() => {
-                    setSelectedPathway(p.id);
-                    fireSignalPulse();
-                  }}
-                >
-                  <span>{p.title[lang]}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* 02. Select Engagement Model */}
-          <div>
-            <span className="field-label">{t(lang, 'con.scope.model')}</span>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-              {ENGAGEMENT_MODELS.map((m) => (
-                <button
-                  key={m.slug}
-                  type="button"
-                  aria-pressed={selectedModel === m.slug}
-                  className={`chip mono${
-                    selectedModel === m.slug ? ' is-active' : ''
-                  }`}
-                  onClick={() => {
-                    setSelectedModel(m.slug);
-                    fireSignalPulse();
-                  }}
-                >
-                  <span>{m.title[lang]}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* 03. Primary Practice Focus */}
-          <div>
-            <span className="field-label">{t(lang, 'con.scope.practice')}</span>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-              {PRACTICES.map((pr) => {
-                const isSelected = selectedPractices.includes(pr.slug);
-                return (
-                  <button
-                    key={pr.id}
-                    type="button"
-                    aria-pressed={isSelected}
-                    className={`chip mono${isSelected ? ' is-active' : ''}`}
-                    onClick={() => togglePracticeFocus(pr.slug)}
-                  >
-                    <span>{pr.shortName[lang]}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-
-        {/* Live Signal Note Input (Keystrokes pulse 3D Signal Beacon) + Summary Readout */}
-        <div
-          style={{
-            marginTop: '28px',
-            paddingTop: '24px',
-            borderTop: '1px solid var(--line-soft)',
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-            gap: '24px',
-            alignItems: 'end',
-          }}
-        >
-          <div>
-            <label htmlFor="brief-input" className="field-label">
-              {t(lang, 'con.scope.brief')}
-            </label>
-            <input
-              id="brief-input"
-              type="text"
-              className="text-input"
-              value={briefNote}
-              onChange={(e) => {
-                setBriefNote(e.target.value);
-                fireSignalPulse();
-              }}
-              placeholder={t(lang, 'con.scope.briefPh')}
-            />
-          </div>
-
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              flexWrap: 'wrap',
-              gap: '16px',
-            }}
-          >
-            <div>
-              <span className="field-label" style={{ marginBottom: '4px', color: 'var(--taupe)' }}>
-                {t(lang, 'con.scope.summary')}
-              </span>
-              <p style={{ color: 'var(--bone)', fontSize: '15px' }}>{summaryLine}</p>
-            </div>
-
-            <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', alignItems: 'center' }}>
-              <button
-                type="button"
-                className={`chip mono${summaryCopied ? ' is-active' : ''}`}
-                onClick={handleCopySummary}
-                onPointerEnter={() => setCursor('copy', 'Copy')}
-                onPointerLeave={() => setCursor('default')}
-              >
-                {summaryCopied ? (
-                  <span>
-                    {t(lang, 'con.copied')} <i>✓</i>
-                  </span>
-                ) : (
-                  <span>{t(lang, 'con.scope.copy')}</span>
-                )}
-              </button>
-              <a
-                href={formatPhoneHref(CONTACT.phones[0])}
-                className="chip mono"
-                onClick={fireSignalPulse}
-                onPointerEnter={() => setCursor('hover', 'Call')}
-                onPointerLeave={() => setCursor('default')}
-              >
-                <span>{t(lang, 'con.scope.pulse')}</span>
-              </a>
-            </div>
-          </div>
-        </div>
-        <p className="js-sr" aria-live="polite" style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clipPath: 'inset(50%)' }}>
-          {summaryCopied || copiedPhone ? t(lang, 'con.copiedSr') : ''}
-        </p>
-      </section>
+      <p className="js-sr" aria-live="polite" style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clipPath: 'inset(50%)' }}>
+        {copiedPhone ? t(lang, 'con.copiedSr') : ''}
+      </p>
 
       <footer className="foot mono">
         <span>{t(lang, 'foot.1')}</span>

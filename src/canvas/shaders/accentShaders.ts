@@ -67,8 +67,8 @@ export const ACCENT_FRAGMENT_SHADER = /* glsl */ `
   uniform float uOpacity;
 
   void main() {
-    vec3 obsidian = vec3(0.0196, 0.0196, 0.0275);     // #050507
-    vec3 heritageWine = vec3(0.1333, 0.0196, 0.0431); // #22050B
+    vec3 obsidian = vec3(0.039, 0.039, 0.043);     // #050507
+    vec3 heritageWine = vec3(0.075, 0.075, 0.08); // #22050B
 
     // View-dependent Fresnel rim in locked #D6B27C (uAccent)
     vec3 viewDir = normalize(cameraPosition - vWorldPosition);
@@ -83,7 +83,7 @@ export const ACCENT_FRAGMENT_SHADER = /* glsl */ `
     // Subtle architectural blueprint grid & scanline shimmer
     float gridX = smoothstep(0.96, 1.0, cos(vUv.x * 64.0));
     float gridY = smoothstep(0.96, 1.0, cos(vUv.y * 64.0));
-    float grid = max(gridX, gridY) * 0.35;
+    float grid = 0.0; // grid overlay removed for a cleaner surface
 
     // Pointer proximity glow
     float pointerDist = length(vUv * 2.0 - 1.0 - uPointer);
@@ -153,8 +153,8 @@ export const RIBBON_CARD_FRAGMENT_SHADER = /* glsl */ `
   uniform float uOpacity;
 
   void main() {
-    vec3 obsidian = vec3(0.0196, 0.0196, 0.0275);     // #050507
-    vec3 heritageWine = vec3(0.1333, 0.0196, 0.0431); // #22050B
+    vec3 obsidian = vec3(0.039, 0.039, 0.043);     // #050507
+    vec3 heritageWine = vec3(0.075, 0.075, 0.08); // #22050B
 
     vec3 viewDir = normalize(cameraPosition - vWorldPosition);
     float fresnel = pow(1.0 - max(dot(normalize(vNormal), viewDir), 0.0), 2.2);
@@ -181,7 +181,7 @@ export const RIBBON_CARD_FRAGMENT_SHADER = /* glsl */ `
     // Architectural coordinate crosshairs inside the monolith plate
     float crossX = smoothstep(0.985, 1.0, cos(vUv.x * 31.4159));
     float crossY = smoothstep(0.985, 1.0, cos(vUv.y * 47.1238));
-    float innerGrid = max(crossX, crossY) * 0.22;
+    float innerGrid = 0.0;
 
     // Diagonal brushed-gold sheen sweep
     float sheen = smoothstep(0.35, 0.0, abs((vUv.x + vUv.y * 0.65) - fract(uTime * 0.18 + uScrollProgress * 1.5) * 1.65)) * 0.32;
@@ -246,8 +246,8 @@ export const XRAY_FRAGMENT_SHADER = /* glsl */ `
   uniform float uOpacity;
 
   void main() {
-    vec3 obsidian = vec3(0.0196, 0.0196, 0.0275);     // #050507
-    vec3 heritageWine = vec3(0.1333, 0.0196, 0.0431); // #22050B
+    vec3 obsidian = vec3(0.039, 0.039, 0.043);     // #050507
+    vec3 heritageWine = vec3(0.075, 0.075, 0.08); // #22050B
 
     // Normalize Y coordinate from [-1.4, 1.4] -> [0.0, 1.0] (top to bottom peel)
     float normY = clamp(1.0 - ((vLocalPos.y + 1.4) / 2.8), 0.0, 1.0);
@@ -267,9 +267,9 @@ export const XRAY_FRAGMENT_SHADER = /* glsl */ `
     float laserHalo = smoothstep(0.085, 0.0, absDelta) * 0.65;
 
     // Architectural blueprint wireframe grid
-    float gridFineX = smoothstep(0.93, 1.0, cos(vLocalPos.x * 28.0));
-    float gridFineY = smoothstep(0.93, 1.0, cos(vLocalPos.y * 28.0));
-    float gridFineZ = smoothstep(0.93, 1.0, cos(vLocalPos.z * 28.0));
+    float gridFineX = smoothstep(0.985, 1.0, cos(vLocalPos.x * 8.0));
+    float gridFineY = smoothstep(0.985, 1.0, cos(vLocalPos.y * 8.0));
+    float gridFineZ = smoothstep(0.985, 1.0, cos(vLocalPos.z * 8.0));
     float blueprintGrid = max(max(gridFineX, gridFineY), gridFineZ);
 
     // Pulsing point-cloud nodes inside peeled region
@@ -366,8 +366,8 @@ export const BEACON_TERRAIN_FRAGMENT_SHADER = /* glsl */ `
   uniform float uOpacity;
 
   void main() {
-    vec3 obsidian = vec3(0.0196, 0.0196, 0.0275);     // #050507
-    vec3 heritageWine = vec3(0.1333, 0.0196, 0.0431); // #22050B
+    vec3 obsidian = vec3(0.039, 0.039, 0.043);     // #050507
+    vec3 heritageWine = vec3(0.075, 0.075, 0.08); // #22050B
 
     vec2 centered = (vUv - 0.5) * 2.0;
     float distCenter = length(centered);
@@ -422,8 +422,8 @@ export const CURTAIN_FRAGMENT_SHADER = /* glsl */ `
   uniform vec2 uPointer;
 
   void main() {
-    vec3 obsidian = vec3(0.0196, 0.0196, 0.0275);     // #050507
-    vec3 heritageWine = vec3(0.1333, 0.0196, 0.0431); // #22050B
+    vec3 obsidian = vec3(0.039, 0.039, 0.043);     // #050507
+    vec3 heritageWine = vec3(0.075, 0.075, 0.08); // #22050B
 
     // Bell curve envelope peaking at uTransitionProgress = 0.5
     float sweep = sin(clamp(uTransitionProgress, 0.0, 1.0) * 3.14159);
@@ -434,7 +434,7 @@ export const CURTAIN_FRAGMENT_SHADER = /* glsl */ `
     float goldCrest = smoothstep(0.24, 0.0, waveFront) * sweep;
 
     // Fine architectural grid lines within the silk veil
-    float silkLines = smoothstep(0.97, 1.0, cos((vUv.x * 48.0 + vUv.y * 12.0) + uTime * 1.5)) * 0.28;
+    float silkLines = 0.0;
 
     vec3 veilBase = mix(obsidian, heritageWine, 0.45 + 0.25 * sin(vUv.y * 3.14159 + uTime));
     vec3 finalColor = veilBase + uAccent * (goldCrest * 1.35 + silkLines * sweep);

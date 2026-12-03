@@ -7,7 +7,6 @@ import { useScrollVelocity } from './hooks/useScrollVelocity';
 import { PersistentCanvas } from './canvas/PersistentCanvas';
 import { CornerHud } from './components/CornerHud';
 import { IndexOverlay } from './components/IndexOverlay';
-import { CustomCursor } from './components/CustomCursor';
 import { t } from './data/i18n';
 import type { PracticeSlug, RoutePath } from './types/architecture';
 
@@ -53,7 +52,7 @@ export function App() {
     const apply = () => {
       raf = 0;
       const k = Math.min(1, window.scrollY / (window.innerHeight * 0.6));
-      root.style.setProperty('--scene', (1 - k * 0.74).toFixed(3));
+      root.style.setProperty('--scene', (1 - k * 0.84).toFixed(3));
     };
     const onScroll = () => {
       if (!raf) raf = window.requestAnimationFrame(apply);
@@ -77,7 +76,6 @@ export function App() {
       <PersistentCanvas />
       <CornerHud />
       <IndexOverlay />
-      <CustomCursor />
       <main id="main" className="route-stage">
         <Outlet />
       </main>

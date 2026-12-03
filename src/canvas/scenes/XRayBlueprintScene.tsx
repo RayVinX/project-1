@@ -236,7 +236,7 @@ export function XRayBlueprintScene() {
 
       {/* LAYER 2: High-Intensity #D6B27C Laser Scan Plane & Glowing Blueprint Wireframe Lattice */}
       <mesh>
-        <boxGeometry args={[2.02, 2.66, 1.22, 6, 8, 4]} />
+        <boxGeometry args={[2.02, 2.66, 1.22, 2, 3, 1]} />
         <meshBasicMaterial
           color={BRAND_ACCENT_HEX}
           wireframe
@@ -258,14 +258,6 @@ export function XRayBlueprintScene() {
           />
         </mesh>
 
-        {/* Crisp Brushed-Gold Perimeter Laser Frame */}
-        <mesh rotation={[-Math.PI / 2, 0, 0]}>
-          <ringGeometry args={[1.38, 1.41, 4]} />
-          <meshBasicMaterial
-            color={BRAND_ACCENT_HEX}
-            side={THREE.DoubleSide}
-          />
-        </mesh>
       </group>
 
       {/* LAYER 3: Volumetric 3D Point-Cloud Core & 4 Pulsing Diagnostic Methodology Nodes */}
@@ -315,27 +307,7 @@ export function XRayBlueprintScene() {
               />
             </mesh>
 
-            {/* Outer Precision Wireframe Gyro Cage */}
-            <mesh>
-              <icosahedronGeometry args={[0.26, 0]} />
-              <meshBasicMaterial
-                color={BRAND_ACCENT_HEX}
-                wireframe
-                transparent
-                opacity={0.68}
-              />
-            </mesh>
 
-            {/* Horizontal Blueprint Section Datum Ring */}
-            <mesh rotation={[-Math.PI / 2, 0, 0]}>
-              <ringGeometry args={[0.38, 0.405, 48]} />
-              <meshBasicMaterial
-                color={BRAND_ACCENT_HEX}
-                transparent
-                opacity={0.55}
-                side={THREE.DoubleSide}
-              />
-            </mesh>
           </group>
         );
       })}

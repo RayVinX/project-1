@@ -1,6 +1,7 @@
 // src/canvas/PersistentCanvas.tsx
 import { type ReactNode, useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
+import { Environment, Lightformer } from '@react-three/drei';
 import * as THREE from 'three';
 import { useSceneStore } from '../store/useSceneStore';
 import { BRAND_ACCENT_HEX } from '../data/i18n';
@@ -77,6 +78,15 @@ export function PersistentCanvas() {
         <directionalLight position={[4, 6, 5]} intensity={1.9} color={BRAND_ACCENT_HEX} />
         <directionalLight position={[-5, 3, -4]} intensity={0.65} color="#F3ECE2" />
         <pointLight position={[-4, -2, 3]} intensity={1.15} color="#3E0B17" />
+
+        {/* Studio reflections built from light panels (no network HDRI) so the metal reads as polished */}
+        <Environment resolution={256} frames={1}>
+          <Lightformer form="rect" intensity={4} color="#FFF3DC" position={[0, 5, 2]} rotation-x={Math.PI / 2} scale={[10, 3, 1]} />
+          <Lightformer form="rect" intensity={2.2} color="#FFFFFF" position={[-6, 1, 2]} rotation-y={Math.PI / 2} scale={[8, 2, 1]} />
+          <Lightformer form="rect" intensity={1.6} color="#D6B27C" position={[6, 0, 2]} rotation-y={-Math.PI / 2} scale={[8, 3, 1]} />
+          <Lightformer form="ring" intensity={2.5} color="#FFF3DC" position={[0, 0.5, 7]} scale={4} />
+          <Lightformer form="rect" intensity={0.3} color="#7A1F33" position={[0, -5, 0]} rotation-x={-Math.PI / 2} scale={[10, 10, 1]} />
+        </Environment>
 
         <CameraRig />
         <RouteTransitionCurtain />

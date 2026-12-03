@@ -273,12 +273,12 @@ export function BrandLogo3D() {
         <mesh rotation={[Math.PI / 2, 0, 0]}>
           <cylinderGeometry args={[1.38, 1.38, 0.12, 64]} />
           <meshPhysicalMaterial
-            color="#1A0409"
+            color="#121214"
             transmission={0.82}
             thickness={0.65}
             roughness={0.16}
             ior={1.48}
-            attenuationColor="#22050B"
+            attenuationColor="#121214"
             attenuationDistance={1.2}
             transparent
             opacity={0.95}
@@ -351,11 +351,6 @@ export function BrandLogo3D() {
           />
         </mesh>
 
-        {/* Framing circular hairline seal ring around emblem */}
-        <mesh position={[0, 0, 0.02]}>
-          <ringGeometry args={[1.12, 1.138, 96]} />
-          <meshBasicMaterial color={BRAND_ACCENT_HEX} transparent opacity={0.72} side={THREE.DoubleSide} />
-        </mesh>
       </group>
 
       {/* Concentric Orbital Calligraphy & Compass Rings */}
@@ -369,42 +364,8 @@ export function BrandLogo3D() {
         />
       </mesh>
 
-      <mesh ref={ringMiddleRef} rotation={[0.22, -0.35, 0.15]}>
-        <torusGeometry args={[2.06, 0.006, 16, 128]} />
-        <meshBasicMaterial color={BRAND_ACCENT_HEX} transparent opacity={0.52} />
-      </mesh>
 
-      <mesh ref={ringOuterRef} rotation={[0.45, 0.2, 0]}>
-        <torusGeometry args={[2.25, 0.005, 16, 128]} />
-        <shaderMaterial
-          vertexShader={ACCENT_VERTEX_SHADER}
-          fragmentShader={ACCENT_FRAGMENT_SHADER}
-          uniforms={shaderUniforms}
-          transparent
-        />
-      </mesh>
 
-      {/* Architectural Compass Degree Ticks */}
-      <group ref={compassTicksRef}>
-        {compassTicks.map((tick) => (
-          <mesh
-            key={tick.idx}
-            position={[
-              Math.cos(tick.angle) * tick.radius,
-              Math.sin(tick.angle) * tick.radius,
-              0,
-            ]}
-            rotation={[0, 0, tick.angle]}
-          >
-            <boxGeometry args={[tick.length, tick.thickness, 0.008]} />
-            <meshBasicMaterial
-              color={BRAND_ACCENT_HEX}
-              transparent
-              opacity={tick.idx % 6 === 0 ? 0.85 : 0.38}
-            />
-          </mesh>
-        ))}
-      </group>
     </group>
   );
 }

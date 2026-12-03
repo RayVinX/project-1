@@ -216,10 +216,6 @@ function PracticeVolumetricSculpture({
             />
           </mesh>
           {/* Outer Framing Calibration Cube */}
-          <mesh>
-            <boxGeometry args={[2.1, 1.85, 0.95]} />
-            <meshBasicMaterial color={BRAND_ACCENT_HEX} wireframe transparent opacity={0.18} />
-          </mesh>
         </group>
       )}
 
@@ -571,80 +567,6 @@ export function CurvedGalleryScene() {
     <group>
       {/* MODE 1: `/work` Helical Depth Ribbon (R = 5.2), 14 Discipline Monoliths & 4 Practice Clusters */}
       <group ref={ribbonGroupRef} visible={activeRoute !== '/work/:slug'}>
-        {/* Helical Architectural Spine Tube */}
-        <mesh geometry={helicalSpineGeometry}>
-          <meshBasicMaterial color={BRAND_ACCENT_HEX} transparent opacity={0.28} />
-        </mesh>
-
-        {/* 14 Floating Glass-and-Gold Discipline Monolith Cards along R = 5.2 Helix */}
-        {ALL_DISCIPLINES.map((disc, idx) => {
-          const frac = idx / Math.max(1, ALL_DISCIPLINES.length - 1);
-          const angle = frac * Math.PI * 2.05 - Math.PI * 0.3;
-          const practiceOrder = getPracticeOrder(disc.practiceSlug);
-
-          return (
-            <group
-              key={disc.id}
-              ref={(el) => {
-                cardGroupRefs.current[idx] = el;
-              }}
-              position={[
-                Math.sin(angle) * HELIX_RADIUS,
-                (0.5 - frac) * 5.2,
-                Math.cos(angle) * HELIX_RADIUS - 2.5,
-              ]}
-              rotation={[0, angle, 0]}
-            >
-              {/* Velocity-Bent Ribbon Shader Monolith Plate */}
-              <mesh>
-                <planeGeometry args={[1.48, 1.96, 20, 28]} />
-                <shaderMaterial
-                  vertexShader={RIBBON_CARD_VERTEX_SHADER}
-                  fragmentShader={RIBBON_CARD_FRAGMENT_SHADER}
-                  uniforms={cardUniformList[idx]}
-                  transparent
-                  side={THREE.DoubleSide}
-                />
-              </mesh>
-
-              {/* Frosted Glass Depth Core Plate */}
-              <mesh position={[0, 0, -0.045]}>
-                <boxGeometry args={[1.52, 2.0, 0.05]} />
-                <meshPhysicalMaterial
-                  color="#1A0409"
-                  transmission={0.75}
-                  thickness={0.45}
-                  roughness={0.2}
-                  ior={1.45}
-                  transparent
-                  opacity={0.82}
-                />
-              </mesh>
-
-              {/* Brushed-Gold Perimeter Wireframe Bezel */}
-              <mesh position={[0, 0, -0.02]}>
-                <boxGeometry args={[1.56, 2.04, 0.08]} />
-                <meshBasicMaterial
-                  color={BRAND_ACCENT_HEX}
-                  wireframe
-                  transparent
-                  opacity={0.38}
-                />
-              </mesh>
-
-              {/* Practice Cluster Identifier Pip Bars at Card Header */}
-              {Array.from({ length: practiceOrder }, (_, pipIdx) => (
-                <mesh
-                  key={pipIdx}
-                  position={[-0.56 + pipIdx * 0.14, 0.82, 0.04]}
-                >
-                  <boxGeometry args={[0.09, 0.025, 0.015]} />
-                  <meshBasicMaterial color={BRAND_ACCENT_HEX} />
-                </mesh>
-              ))}
-            </group>
-          );
-        })}
 
         {/* 4 Central Practice Cluster Sculptures (01 Create, 02 Optimize, 03 Brand, 04 Structure) */}
         {PRACTICES.map((practice, idx) => (
@@ -658,16 +580,6 @@ export function CurvedGalleryScene() {
               figureId={practice.figureId}
               detailMode={false}
             />
-            {/* Practice Base Pedestal Ring */}
-            <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.15, 0]}>
-              <ringGeometry args={[0.92, 0.95, 64]} />
-              <meshBasicMaterial
-                color={BRAND_ACCENT_HEX}
-                transparent
-                opacity={0.42}
-                side={THREE.DoubleSide}
-              />
-            </mesh>
           </group>
         ))}
       </group>
@@ -705,29 +617,10 @@ export function CurvedGalleryScene() {
                   clearcoat={0.85}
                 />
               </mesh>
-              <mesh>
-                <ringGeometry args={[0.12, 0.135, 32]} />
-                <meshBasicMaterial
-                  color={BRAND_ACCENT_HEX}
-                  transparent
-                  opacity={0.65}
-                  side={THREE.DoubleSide}
-                />
-              </mesh>
             </group>
           );
         })}
 
-        {/* Architectural Calibration Horizon Ring */}
-        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.25, 0]}>
-          <ringGeometry args={[1.35, 1.38, 96]} />
-          <meshBasicMaterial
-            color={BRAND_ACCENT_HEX}
-            transparent
-            opacity={0.38}
-            side={THREE.DoubleSide}
-          />
-        </mesh>
       </group>
 
       {/* Next Practice Portal Preview Ghost (80%–100% scroll on `/work/:slug`) */}

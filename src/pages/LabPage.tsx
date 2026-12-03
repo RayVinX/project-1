@@ -87,6 +87,7 @@ export function LabPage() {
     <div className="lab-route page-section">
       {/* 03.1 — Three Client Pathways */}
       <section style={{ marginBottom: '72px' }}>
+        <div className="reading-col page-hero" style={{ marginBottom: '40px' }}>
         <span className="label">{t(lang, 'path.label')}</span>
         <h1
           className="display-lg"
@@ -99,6 +100,7 @@ export function LabPage() {
         <p style={{ color: 'var(--taupe)', marginBottom: '40px', fontSize: '17px', maxWidth: '46ch' }}>
           {t(lang, 'lab.hint')}
         </p>
+        </div>
 
         <div
           style={{

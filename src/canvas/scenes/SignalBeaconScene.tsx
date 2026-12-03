@@ -148,43 +148,17 @@ export function SignalBeaconScene() {
     <group>
       {/* Hovering Geodesic Signal Beacon Sphere */}
       <group ref={beaconGroupRef} position={[0, 0.35, 0]}>
-        {/* Outer Geodesic Wireframe Shell */}
-        <mesh ref={outerGeodesicRef}>
-          <icosahedronGeometry args={[1.42, 2]} />
-          <meshBasicMaterial
-            color={BRAND_ACCENT_HEX}
-            wireframe
-            transparent
-            opacity={0.62}
-          />
-        </mesh>
 
-        {/* Inner Custom GLSL Fresnel Signal Core */}
+        {/* Polished gold sphere */}
         <mesh ref={innerCoreRef}>
-          <icosahedronGeometry args={[0.92, 3]} />
-          <shaderMaterial
-            vertexShader={ACCENT_VERTEX_SHADER}
-            fragmentShader={ACCENT_FRAGMENT_SHADER}
-            uniforms={sphereUniforms}
-            transparent
-          />
-        </mesh>
-
-        {/* Solid Brushed-Gold Signal Emitter Nucleus */}
-        <mesh>
-          <octahedronGeometry args={[0.32, 0]} />
+          <sphereGeometry args={[1.05, 96, 96]} />
           <meshPhysicalMaterial
             color={BRAND_ACCENT_HEX}
-            metalness={0.92}
-            roughness={0.16}
-            clearcoat={0.85}
+            metalness={1}
+            roughness={0.3}
+            clearcoat={0.6}
+            clearcoatRoughness={0.25}
           />
-        </mesh>
-
-        {/* Vertical Signal Transmission Axis Beam */}
-        <mesh position={[0, -1.0, 0]}>
-          <cylinderGeometry args={[0.012, 0.004, 2.1, 16]} />
-          <meshBasicMaterial color={BRAND_ACCENT_HEX} transparent opacity={0.58} />
         </mesh>
 
         {/* Gyroscopic Orbital Rings & 3 Onboarding Step Satellites (01, 02, 03) */}
@@ -192,10 +166,6 @@ export function SignalBeaconScene() {
           <mesh rotation={[Math.PI * 0.38, 0.2, 0]}>
             <torusGeometry args={[1.88, 0.008, 16, 128]} />
             <meshBasicMaterial color={BRAND_ACCENT_HEX} transparent opacity={0.7} />
-          </mesh>
-          <mesh rotation={[-Math.PI * 0.32, -0.25, 0]}>
-            <torusGeometry args={[2.35, 0.006, 16, 128]} />
-            <meshBasicMaterial color={BRAND_ACCENT_HEX} transparent opacity={0.45} />
           </mesh>
 
           {onboardingOrbitNodes.map((node) => (
@@ -214,15 +184,6 @@ export function SignalBeaconScene() {
                   metalness={0.9}
                   roughness={0.18}
                   clearcoat={0.8}
-                />
-              </mesh>
-              <mesh>
-                <ringGeometry args={[0.14, 0.16, 32]} />
-                <meshBasicMaterial
-                  color={BRAND_ACCENT_HEX}
-                  transparent
-                  opacity={0.65}
-                  side={THREE.DoubleSide}
                 />
               </mesh>
             </group>
@@ -246,28 +207,7 @@ export function SignalBeaconScene() {
         />
       </mesh>
 
-      {/* Undulating GLSL Coordinate Terrain Grid with Live Radial Shockwave Ripples */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.65, 0]}>
-        <planeGeometry args={[16, 16, 72, 72]} />
-        <shaderMaterial
-          vertexShader={BEACON_TERRAIN_VERTEX_SHADER}
-          fragmentShader={BEACON_TERRAIN_FRAGMENT_SHADER}
-          uniforms={terrainUniforms}
-          transparent
-          side={THREE.DoubleSide}
-        />
-      </mesh>
 
-      {/* Subtle Secondary Wireframe Sub-Grid for Architectural Depth Reference */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.72, 0]}>
-        <planeGeometry args={[16, 16, 24, 24]} />
-        <meshBasicMaterial
-          color={BRAND_ACCENT_HEX}
-          wireframe
-          transparent
-          opacity={0.12}
-        />
-      </mesh>
     </group>
   );
 }
