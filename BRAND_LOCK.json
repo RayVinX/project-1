@@ -1,0 +1,103 @@
+{
+  "brand": {
+    "name": "SAWN",
+    "arabicName": "صَوْن",
+    "transliteration": "Ṣawn",
+    "meaning": {
+      "en": "to safeguard, to preserve",
+      "ar": "الحفظ والرعاية والإتقان"
+    },
+    "tagline": {
+      "en": "Business Advisory & Development",
+      "ar": "استشارات وتطوير الأعمال"
+    },
+    "headline": {
+      "en": "One partner. Complete business solutions.",
+      "ar": "شريك واحد لحلول أعمال متكاملة."
+    },
+    "supportedLanguages": ["en", "ar"],
+    "defaultLanguage": "en",
+    "rtlSupport": true
+  },
+  "colorSystem": {
+    "accent": {
+      "cssVar": "--accent",
+      "legacyAlias": "--gold",
+      "hex": "#D6B27C",
+      "rgb": [214, 178, 124],
+      "rgbNormalized": [0.8392, 0.6980, 0.4863],
+      "oklch": "oklch(0.778 0.084 74.5)",
+      "shaderUniform": "uAccent"
+    },
+    "surfaces": {
+      "obsidianDark": "#050507",
+      "architecturalLight": "#F7F7F9",
+      "heritageWine": "#22050B",
+      "heritageOx": "#3E0B17",
+      "heritageSmoke": "#150307",
+      "heritageMat": "#1A0409",
+      "boneText": "#F3ECE2",
+      "taupeMuted": "#AD8E94",
+      "dimMuted": "#6B4A52",
+      "hairline": "rgba(243, 236, 226, 0.14)",
+      "hairlineSoft": "rgba(243, 236, 226, 0.07)"
+    }
+  },
+  "logos": {
+    "mark": {
+      "path": "assets/img/sawn-mark.png",
+      "publicUrl": "/assets/img/sawn-mark.png",
+      "width": 320,
+      "height": 312,
+      "format": "PNG (8-bit RGBA)",
+      "sha256": "d633e17c886acf7955746635e0f1115f4ddea61258e83bc124c42ae086003132",
+      "usage": "3D extruded centerpiece mark (<BrandLogo3D />) and interactive floating emblem"
+    },
+    "logo": {
+      "path": "assets/img/sawn-logo.png",
+      "publicUrl": "/assets/img/sawn-logo.png",
+      "width": 640,
+      "height": 248,
+      "format": "PNG (8-bit RGBA)",
+      "sha256": "b5adba75b7d2da98ad5d2d195d1df4f93fc8944bfb5210528abca0ec83770254",
+      "usage": "Corner HUD header lockup and language transition veil"
+    },
+    "logoFull": {
+      "path": "assets/img/sawn-logo-full.png",
+      "publicUrl": "/assets/img/sawn-logo-full.png",
+      "width": 1100,
+      "height": 437,
+      "format": "PNG (8-bit RGBA)",
+      "sha256": "c390472a4072f164edc95b16fa5577743afa604676b7bcd92d805cd2d307f043",
+      "usage": "Opening curtain lockup and high-res brand hero plate"
+    },
+    "faviconSvg": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23050507'/%3E%3Crect x='6.5' y='6.5' width='51' height='51' fill='none' stroke='%23D6B27C' stroke-opacity='.5'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-size='38' fill='%23D6B27C'%3ES%3C/text%3E%3C/svg%3E"
+  },
+  "typography": {
+    "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap",
+    "families": {
+      "serif": "\"Instrument Serif\", \"Cormorant Garamond\", Georgia, serif",
+      "sans": "\"Inter\", system-ui, -apple-system, sans-serif",
+      "mono": "\"JetBrains Mono\", ui-monospace, Menlo, monospace",
+      "arSerif": "\"Amiri\", serif",
+      "arSans": "\"IBM Plex Sans Arabic\", \"Inter\", sans-serif"
+    }
+  },
+  "bespokeSvgArt": [
+    "genesis",
+    "convergence",
+    "signature",
+    "framework"
+  ],
+  "contact": {
+    "email": "",
+    "emailFallback": {
+      "en": "Address to follow",
+      "ar": "يُعلَن قريباً"
+    },
+    "phones": [
+      "009647722222222",
+      "009647822222222"
+    ]
+  }
+}
