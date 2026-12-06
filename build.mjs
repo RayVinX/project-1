@@ -12,7 +12,7 @@ const out = join(root, 'dist');
 const fail = (msg) => { console.error(`✗ ${msg}`); process.exit(1); };
 
 // 1. syntax-check every script
-for (const f of ['assets/js/i18n.js', 'assets/js/sawn.js']) {
+for (const f of ['assets/js/i18n.js', 'assets/js/thread.js', 'assets/js/sawn.js']) {
   try { execFileSync(process.execPath, ['--check', join(root, f)], { stdio: 'pipe' }); }
   catch (e) { fail(`${f}: ${e.stderr}`); }
   console.log(`✓ syntax  ${f}`);
