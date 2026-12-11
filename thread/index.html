@@ -27,10 +27,13 @@
 })(document);
 </script>
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500&amp;display=swap"></noscript>
-<link rel="stylesheet" href="assets/css/sawn.css?v=mxc1kcww">
+<link rel="stylesheet" href="assets/css/sawn.css?v=mxix0cas">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<!-- Paint under the thread: the bone brushstrokes of Method and the gold flood of Contact (assets/js/sawn.js). -->
+<div class="paint js-paint" aria-hidden="true"><i class="flood js-flood"></i></div>
 
 <!-- The one motif: a gold thread in 3D, fixed behind the content (assets/js/thread.js). -->
 <canvas class="thread js-thread" aria-hidden="true"></canvas>
@@ -83,8 +86,18 @@
     </div>
   </section>
 
-  <!-- 2 · Practice -->
-  <section id="practice" class="sec" data-chapter="2" aria-labelledby="practice-h">
+  <!-- 2 · The fourteen: the thread opens into a tunnel and the disciplines fly past.
+       Decorative (it needs scripts and motion); the accordion below carries the same names. -->
+  <section id="fourteen" class="tun" data-chapter="2" aria-hidden="true">
+    <div class="tun__pin">
+      <div class="tun__world js-tun"></div>
+      <p class="tun__count"><b class="ltr js-tun-n">01</b><span class="ltr">/14</span></p>
+      <p class="tun__name label js-tun-name"></p>
+    </div>
+  </section>
+
+  <!-- 3 · Practice -->
+  <section id="practice" class="sec" data-chapter="3" aria-labelledby="practice-h">
     <div class="wrap grid">
       <div class="col reveal">
         <p class="label fade" data-i18n="prac.label">Service ecosystem</p>
@@ -134,8 +147,8 @@
     </div>
   </section>
 
-  <!-- 3 · Method -->
-  <section id="method" class="sec" data-chapter="3" aria-labelledby="method-h">
+  <!-- 4 · Method -->
+  <section id="method" class="sec" data-chapter="4" aria-labelledby="method-h">
     <div class="wrap grid">
       <h2 id="method-h" class="col label reveal fade" data-i18n="meth.label">How we work</h2>
       <ol class="col steps js-steps">
@@ -147,17 +160,30 @@
     </div>
   </section>
 
-  <!-- 4 · Pathways -->
-  <section id="pathways" class="sec" data-chapter="4" aria-labelledby="pathways-h">
+  <!-- 5 · Pathways -->
+  <section id="pathways" class="sec" data-chapter="5" aria-labelledby="pathways-h">
     <div class="wrap grid">
       <div class="col reveal">
         <p class="label fade" data-i18n="path.label">Three client pathways</p>
         <h2 id="pathways-h" class="title" data-i18n="path.title"><span class="line" style="--i:0"><span>Launch. Transform.</span></span> <span class="line" style="--i:1"><span><em>Accelerate.</em></span></span></h2>
       </div>
-      <div class="col trio reveal">
-        <div class="fade"><h3 data-i18n="path.t1">Launch</h3><p data-i18n="path.d1">Create and establish a new business from scratch.</p></div>
-        <div class="fade" style="--i:1"><h3 data-i18n="path.t2">Transform</h3><p data-i18n="path.d2">Repair performance, structure and brand positioning.</p></div>
-        <div class="fade" style="--i:2"><h3 data-i18n="path.t3">Accelerate</h3><p data-i18n="path.d3">Scale revenue, sales and market presence.</p></div>
+      <!-- Three slabs: the name on the front, what it means on the back. They turn over as they pass. -->
+      <div class="col slabs reveal">
+        <div class="slab fade"><div class="slab__box">
+          <div class="slab__face"><span class="slab__n ltr" aria-hidden="true">01</span><h3 data-i18n="path.t1">Launch</h3></div>
+          <div class="slab__face slab__face--back"><p data-i18n="path.d1">Create and establish a new business from scratch.</p></div>
+          <i class="slab__edge" aria-hidden="true"></i><i class="slab__edge slab__edge--end" aria-hidden="true"></i>
+        </div></div>
+        <div class="slab fade" style="--i:1"><div class="slab__box">
+          <div class="slab__face"><span class="slab__n ltr" aria-hidden="true">02</span><h3 data-i18n="path.t2">Transform</h3></div>
+          <div class="slab__face slab__face--back"><p data-i18n="path.d2">Repair performance, structure and brand positioning.</p></div>
+          <i class="slab__edge" aria-hidden="true"></i><i class="slab__edge slab__edge--end" aria-hidden="true"></i>
+        </div></div>
+        <div class="slab fade" style="--i:2"><div class="slab__box">
+          <div class="slab__face"><span class="slab__n ltr" aria-hidden="true">03</span><h3 data-i18n="path.t3">Accelerate</h3></div>
+          <div class="slab__face slab__face--back"><p data-i18n="path.d3">Scale revenue, sales and market presence.</p></div>
+          <i class="slab__edge" aria-hidden="true"></i><i class="slab__edge slab__edge--end" aria-hidden="true"></i>
+        </div></div>
       </div>
       <div class="col engage reveal">
         <h3 class="label fade" data-i18n="eng.label">Engagement models</h3>
@@ -167,8 +193,8 @@
     </div>
   </section>
 
-  <!-- 5 · Contact -->
-  <section id="contact" class="sec" data-chapter="5" aria-labelledby="contact-h">
+  <!-- 6 · Contact -->
+  <section id="contact" class="sec" data-chapter="6" aria-labelledby="contact-h">
     <div class="wrap grid">
       <div class="col reveal">
         <p class="label fade" data-i18n="con.label">Contact us</p>
@@ -195,8 +221,8 @@
   </div>
 </footer>
 
-<script src="assets/js/i18n.js?v=mxc1kcww" defer></script>
-<script src="assets/js/thread.js?v=mxc1kcww" defer></script>
-<script src="assets/js/sawn.js?v=mxc1kcww" defer></script>
+<script src="assets/js/i18n.js?v=mxix0cas" defer></script>
+<script src="assets/js/thread.js?v=mxix0cas" defer></script>
+<script src="assets/js/sawn.js?v=mxix0cas" defer></script>
 </body>
 </html>
