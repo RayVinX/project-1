@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>SAWN — phone check</title>
+<style>
+  body{margin:0;padding:20px;background:#22050B;color:#F3ECE2;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  h1{margin:0 0 4px;font:400 28px/1.2 Georgia,serif}
+  p{margin:0 0 16px;color:#C9BEB7}
+  ul{margin:0 0 20px;padding:0;list-style:none;border-top:1px solid rgba(243,236,226,.2)}
+  li{padding:12px 0;border-bottom:1px solid rgba(243,236,226,.2)}
+  li b{display:block;font-weight:600}
+  li span{color:#C9BEB7}
+  .bad b{color:#F0A08C} .ok b{color:#D6B27C}
+  iframe{display:block;width:100%;height:70vh;border:1px solid rgba(243,236,226,.3)}
+  small{display:block;margin:8px 0 0;color:#AD8E94;word-break:break-word}
+</style>
+</head>
+<body>
+<h1>SAWN phone check</h1>
+<p>Wait about six seconds, then send a screenshot of this list.</p>
+<ul id="out"><li><b>Checking…</b></li></ul>
+<iframe id="site" title="The site, loaded for the check"></iframe>
+<small id="ua"></small>
+<script>
+(async () => {
+  const out = document.getElementById('out'), rows = [];
+  const row = (ok, title, note) => rows.push(`<li class="${ok ? 'ok' : 'bad'}"><b>${ok ? '✓' : '✗'} ${title}</b><span>${note}</span></li>`);
+  const show = () => { out.innerHTML = rows.join(''); };
+  document.getElementById('ua').textContent = navigator.userAgent;
+
+  /* 1. The phone's own motion setting: when it is on, the site deliberately holds still. */
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  row(!reduced, reduced ? 'Reduce motion is ON on this phone' : 'Reduce motion is off',
+    reduced ? 'This is why nothing moves. iPhone: Settings › Accessibility › Motion › Reduce Motion. Android: Settings › Accessibility › Remove animations (or Developer options › Animator duration scale).' : 'The phone is not asking sites to hold still.');
+
+  /* 2. 3D support for the thread. */
+  let gl = null; try { gl = document.createElement('canvas').getContext('webgl2'); } catch (e) {}
+  row(!!gl, gl ? '3D (WebGL2) works' : '3D (WebGL2) is not available', gl ? 'The gold thread can run.' : 'The thread cannot run in this browser; the rest still should.');
+
+  /* 3. Is the phone showing a saved old copy? Compare its cached page with a fresh one. */
+  const ver = (t) => (t.match(/sawn\.js\?v=(\w+)/) || [])[1] || 'none';
+  let fresh = '', html = '';
+  try {
+    html = await (await fetch('./index.html', { cache: 'no-store' })).text(); fresh = ver(html);
+    const kept = ver(await (await fetch('./index.html', { cache: 'force-cache' })).text());
+    row(kept === fresh, kept === fresh ? 'The page is the newest version' : 'The phone kept an OLD copy of the page',
+      kept === fresh ? `Version ${fresh}; new effects in it: ${/id="fourteen"/.test(html) ? 'yes' : 'NO'}.` : `Saved ${kept}, newest ${fresh}. Clear the browser's site data or open in a private tab.`);
+  } catch (e) { row(false, 'Could not download the page', String(e)); }
+  show();
+
+  /* 4. Run the real site in the frame below and listen for script errors. */
+  if (html) {
+    const spy = '<script>window.__errs=[];addEventListener("error",function(e){__errs.push((e.message||"error")+" @ "+String(e.filename||"").split("/").pop()+":"+(e.lineno||0))});addEventListener("unhandledrejection",function(e){__errs.push("promise: "+(e.reason&&e.reason.message||e.reason))});<\/script>';
+    const frame = document.getElementById('site');
+    frame.srcdoc = html.replace('<head>', '<head>' + spy);
+    await new Promise((r) => setTimeout(r, 5500));
+    const w = frame.contentWindow, cls = w.document.documentElement.className || '(none)', errs = w.__errs || [];
+    const ready = w.SAWN_READY === true;
+    row(ready && !errs.length, ready ? (errs.length ? 'The site script started, with errors' : 'The site script runs without errors') : 'The site script did NOT start',
+      (errs.length ? errs.slice(0, 4).join(' · ') + ' — ' : '') + `state: ${cls}`);
+    const moving = /\bjs\b/.test(cls) && !reduced;
+    row(moving, moving ? 'Animations are switched on' : 'Animations are switched off', moving ? 'Scroll the frame below: it should move.' : reduced ? 'Because of the reduce-motion setting above.' : 'The page fell back to its still version.');
+    show();
+  }
+})();
+</script>
+</body>
+</html>
