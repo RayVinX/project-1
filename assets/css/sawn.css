@@ -1,8 +1,9 @@
 /* ==========================================================================
    SAWN — styles (EN / AR)
-   One motif: the gold thread on a fixed canvas behind the content. Everything
-   here is quiet type on the wine base. Logical properties throughout so the
-   Arabic (RTL) layout mirrors without overrides. Mobile first.
+   One motif: the gold thread on a fixed canvas behind the content. Each of
+   the three palette colours takes the ground once: wine (the page), bone
+   (Method, brushed on) and gold (Contact, flooded in). Logical properties
+   throughout so the Arabic (RTL) layout mirrors without overrides. Mobile first.
    ========================================================================== */
 
 /* ---- Tokens ------------------------------------------------------------- */
@@ -11,6 +12,7 @@
   --ray-base:#22050B;
   --ray-neutral:#F3ECE2;
   --ray-accent:#D6B27C;
+  --wine:#22050B; --bone:#F3ECE2; --gold:#D6B27C;   /* the same three, by name: grounds re-map the tokens above */
   --surface:#2B0810;
   --lift:#3E0B17;
   --soft:#C9BEB7;                        /* neutral 80% over base: secondary text */
@@ -81,10 +83,35 @@ main:focus{outline:0}
   background:var(--ray-neutral);color:var(--ray-base);font-weight:500;text-decoration:none;transform:translateY(-200%)}
 .skip:focus{transform:none}
 
-/* ---- The thread canvas -------------------------------------------------- */
-.thread{position:fixed;inset:0;z-index:0;display:block;width:100%;height:100%;pointer-events:none;opacity:.45}
+/* ---- Paint, then the thread canvas, then the content -------------------- */
+/* Paint lies in page coordinates under the thread: one bone stroke per Method step
+   (a brush mask slid in by --p) and the gold flood, fixed, clipped to a growing pool. */
+.paint{position:absolute;inset-block-start:0;inset-inline:0;height:0;z-index:0;pointer-events:none}
+.stroke{position:absolute;inset-inline:0;background:var(--bone);
+  -webkit-mask:var(--tex) no-repeat;mask:var(--tex) no-repeat;
+  -webkit-mask-size:calc(var(--len,104) * 1vw) 100%;mask-size:calc(var(--len,104) * 1vw) 100%;
+  -webkit-mask-position:calc(-3vw - (1 - var(--p,1)) * 110vw) 0;mask-position:calc(-3vw - (1 - var(--p,1)) * 110vw) 0}
+[dir="rtl"] .stroke{transform:scaleX(-1)}
+.flood{position:fixed;inset:0;background:var(--gold);visibility:hidden}
+.thread{position:fixed;inset:0;z-index:0;display:block;width:100%;height:100%;pointer-events:none;opacity:.45;transition:opacity .4s var(--ease)}
+.in-tunnel .thread{opacity:1}
 @media (min-width:860px){.thread{opacity:1}}
 main,.foot{position:relative;z-index:1}
+main{overflow-x:clip}                   /* the pool, the agents and the turning slabs may reach past the edge; clip keeps sticky working */
+
+/* ---- Light grounds: bone (Method) and gold (Contact) --------------------- */
+/* The tokens flip to wine ink, all of it dark enough to vanish on the wine base: with
+   scripts the paint layer supplies the ground and the text appears as it is painted.
+   Without scripts the grounds are plain blocks of colour. */
+.steps,#contact,.foot{--ray-neutral:var(--wine);--soft:#2E0A12;--muted:#4A2028;--ray-accent:#7A1226;
+  --line:rgba(34,5,11,.16);--line-strong:rgba(34,5,11,.5);color:var(--wine)}
+.steps{background:var(--bone);padding-inline:var(--s16)}
+#contact,.foot{background:var(--gold)}
+html.has-paint .steps{background:none;padding-inline:0}
+html.has-flood #contact,html.has-flood .foot{background:none}
+.steps ::selection,#contact ::selection,.foot ::selection{background:var(--wine);color:var(--bone)}
+#contact .btn-line:hover{background:rgba(34,5,11,.08)}
+#contact .btn-line:active{background:rgba(34,5,11,.14)}
 
 /* ---- Layout: 12 columns, text on the start side ------------------------- */
 .wrap{width:100%;max-width:1440px;margin-inline:auto;padding-inline:var(--gutter)}
@@ -158,6 +185,10 @@ html.js .hdr:not(.is-scrolled){background:transparent;border-color:transparent}
 .hero{--hg:clamp(var(--s12),3vh,var(--s32));display:flex;align-items:center;min-height:100vh;min-height:100svh;
   padding-block:calc(var(--hh) + var(--hg)) var(--hg)}
 .hero__in{display:flex;flex-direction:column;align-items:flex-start;gap:var(--hg)}
+/* Liquid: a gold copy of the headline, wine on gold, shown only inside the pool (clip-path set by the script). */
+.hero__title{position:relative}
+.hero__twin{--lp:clamp(36px,6vw,96px);position:absolute;inset:calc(var(--lp) * -1);display:block;padding:var(--lp);
+  background:linear-gradient(115deg,#EBD6AF,var(--gold) 36%,#C29B63 68%,var(--gold));color:var(--wine);pointer-events:none;clip-path:path("M0 0Z")}
 /* Sized by width and by height so the whole hero fits one viewport on short screens. */
 .hero__title{font:400 clamp(2.25rem,min(12.3vw,8.5vh),3.5rem)/var(--lh-display) var(--display);letter-spacing:-.015em}
 @media (min-width:860px){
@@ -181,6 +212,35 @@ html[lang="ar"] .trio h3{line-height:1.5}
 .trio p{margin-block-start:var(--s8);color:var(--soft)}
 .values{color:var(--muted)}
 @media (min-width:640px){.trio{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Agents: guide lines while About is assembled, the cursors that carry its blocks, the block in hand. */
+#about .grid{position:relative}
+#about .grid::before{content:"";position:absolute;inset:calc(var(--s32) * -1) 0;pointer-events:none;opacity:0;transition:opacity .6s var(--ease);
+  background:repeating-linear-gradient(90deg,rgba(214,178,124,.2) 0 1px,transparent 1px calc(100% / 12)),
+    repeating-linear-gradient(0deg,rgba(214,178,124,.1) 0 1px,transparent 1px var(--s96))}
+#about.is-building .grid::before{opacity:1}
+.agent{--ac:var(--gold);--at:var(--wine);position:absolute;top:0;left:0;z-index:3;display:flex;align-items:flex-start;pointer-events:none;opacity:0}
+.agent::before{content:"";flex:none;width:14px;height:17px;background:var(--ac);clip-path:polygon(0 0,100% 60%,50% 66%,30% 100%)}
+.agent span{margin-block-start:var(--s12);padding:2px var(--s8);background:var(--ac);color:var(--at);font:500 .6875rem/1.5 var(--text);letter-spacing:.06em;text-transform:var(--case);white-space:nowrap}
+.agent--1{--ac:var(--bone)}
+.agent--2{--ac:#7A1226;--at:var(--bone)}
+.agent--3{--ac:#B8935C}
+.is-sel{position:relative;outline:1px solid var(--gold);outline-offset:var(--s8)}
+.is-sel::after{content:"";position:absolute;inset:-11px;pointer-events:none;
+  background:linear-gradient(var(--gold),var(--gold)) 0 0/7px 7px no-repeat,linear-gradient(var(--gold),var(--gold)) 100% 0/7px 7px no-repeat,
+    linear-gradient(var(--gold),var(--gold)) 0 100%/7px 7px no-repeat,linear-gradient(var(--gold),var(--gold)) 100% 100%/7px 7px no-repeat}
+
+/* ---- The fourteen: a tunnel of the disciplines --------------------------- */
+/* Shown only with scripts and motion (see Motion); the accordion carries the same names. */
+.tun{display:none}
+.tun__world{position:absolute;inset:0;transform-style:preserve-3d}
+.tun__it{position:absolute;top:50%;left:50%;visibility:hidden;opacity:0;white-space:nowrap;font:400 clamp(1.75rem,4vw,3.5rem)/1.2 var(--display);will-change:opacity}
+html[lang="ar"] .tun__it{line-height:1.5}
+.tun__it small{display:block;font:500 var(--fs-label)/1.5 var(--text);letter-spacing:var(--track);color:var(--ray-accent)}
+.tun__it--h{font-size:clamp(4.5rem,15vw,13rem);color:var(--ray-accent)}
+.tun__count{position:absolute;inset-block-end:var(--s24);inset-inline-start:var(--gutter);font:400 clamp(3rem,7vw,6rem)/1 var(--display);font-variant-numeric:lining-nums tabular-nums}
+.tun__count b{font-weight:400}
+.tun__count span{margin-inline-start:.15em;font-size:.4em;color:var(--muted)}
+.tun__name{position:absolute;inset-block-end:var(--s32);inset-inline-end:var(--gutter);color:var(--ray-accent)}
 
 /* ---- Practice: accordion ------------------------------------------------ */
 .count{margin-block-start:var(--s24)}
@@ -236,6 +296,16 @@ html[lang="ar"] .disc ul li::before{inset-block-start:.9em}
 }
 
 /* ---- Pathways and engagement models ------------------------------------- */
+/* Three slabs. Flat by default (name, then meaning); with scripts and motion they are
+   boxes in 3D that turn over (see Motion): bone face, gold back, a darker gold edge. */
+.slabs{display:grid;gap:var(--s24)}
+.slab{padding-block-start:var(--s16);border-block-start:1px solid var(--line)}
+.slab__n{font:500 var(--fs-label)/1.5 var(--text);letter-spacing:var(--track);color:var(--muted);font-variant-numeric:tabular-nums}
+.slab h3{font:400 var(--fs-item)/1.2 var(--display)}
+html[lang="ar"] .slab h3{line-height:1.5}
+.slab p{margin-block-start:var(--s8);color:var(--soft)}
+.slab__edge{display:none}
+@media (min-width:640px){.slabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .engage .lead{margin-block-start:var(--s16)}
 .eng{margin-block-start:var(--s24);border-block-start:1px solid var(--line)}
 .eng__row{display:grid;gap:var(--s4) var(--s24);padding-block:var(--s16);border-block-end:1px solid var(--line)}
@@ -274,9 +344,9 @@ html[lang="ar"] .disc ul li::before{inset-block-start:.9em}
 .foot a:hover{color:var(--ray-neutral)}
 .foot a:active{color:var(--ray-accent)}
 
-/* ---- Motion: text reveals only ------------------------------------------
-   Hidden-then-revealed states exist only when scripts run (html.js) and the
-   visitor has not asked for reduced motion. Transform and opacity only.     */
+/* ---- Motion ---------------------------------------------------------------
+   Hidden-then-revealed states and every moving effect exist only when scripts
+   run (html.js) and the visitor has not asked for reduced motion.            */
 @media (prefers-reduced-motion:no-preference){
   html.js .line{overflow:hidden}
   html.js .reveal .line > span{transform:translateY(115%);transition:transform .7s var(--ease) calc((var(--i,0) + 1) * 60ms)}
@@ -284,8 +354,38 @@ html[lang="ar"] .disc ul li::before{inset-block-start:.9em}
   html.js .reveal .fade,html.js .reveal.fade{opacity:0;transform:translateY(var(--s12));
     transition:opacity .4s var(--ease) calc(var(--i,0) * 60ms),transform .4s var(--ease) calc(var(--i,0) * 60ms)}
   html.js .reveal.is-in .fade,html.js .reveal.fade.is-in{opacity:1;transform:none}
-  .row.is-open .disc{animation:rise .4s var(--ease) both}
-  @keyframes rise{from{opacity:0;transform:translateY(var(--s8))}}
+
+  /* Dust: a dissolve in six steps of grain (tiles from the script). An opened practice row
+     arrives this way, and so does the page's twin when the language changes. */
+  @keyframes grain{0%{mask-image:var(--g1)}16%{mask-image:var(--g2)}32%{mask-image:var(--g3)}48%{mask-image:var(--g4)}64%{mask-image:var(--g5)}80%{mask-image:var(--g6)}100%{mask-image:none}}
+  .row.is-open .disc{-webkit-mask-size:128px;mask-size:128px;animation:grain .55s step-end both}
+  ::view-transition-old(root){animation:none;mix-blend-mode:normal}
+  ::view-transition-new(root){-webkit-mask-size:128px;mask-size:128px;animation:grain .8s step-end both;mix-blend-mode:normal}
+
+  /* A block an agent has not placed yet. */
+  html.js .reveal .fade.hold,html.js .reveal.fade.hold{opacity:0;transform:scale(.96)}
+
+  /* The thread can be taken in hand. */
+  html.js main{touch-action:pan-y pinch-zoom}
+  html.is-grab main{cursor:grab}
+  html.is-held,html.is-held main{cursor:grabbing;user-select:none;-webkit-user-select:none}
+
+  /* The tunnel: 160 viewport heights of travel with the stage pinned. */
+  html.js .tun{display:block;height:260vh;height:260svh}
+  html.js .tun__pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:900px}
+
+  /* Slabs in 3D. */
+  html.js .slab{padding:0;border:0;perspective:900px;cursor:pointer}
+  html.js .slab__box{--d:22px;position:relative;height:132px;transform-style:preserve-3d;transform:rotateY(-22deg);transition:transform .7s var(--ease)}
+  html.js .slab__face{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:var(--s16);
+    background:var(--bone);color:var(--wine);backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:translateZ(calc(var(--d) / 2))}
+  html.js .slab__face--back{justify-content:flex-end;background:var(--gold);transform:rotateY(180deg) translateZ(calc(var(--d) / 2))}
+  html.js .slab__n{color:#5C2A30}
+  html.js .slab h3{font-size:clamp(1.75rem,2.5vw,2.5rem)}
+  html.js .slab p{margin:0;color:var(--wine)}
+  html.js .slab__edge{display:block;position:absolute;inset-block:0;left:calc(var(--d) / -2);width:var(--d);background:#B8935C;transform:rotateY(90deg)}
+  html.js .slab__edge--end{left:auto;right:calc(var(--d) / -2)}
+  @media (min-width:640px){html.js .slab__box{--d:28px;height:clamp(200px,21vw,290px)}}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

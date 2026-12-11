@@ -1,5 +1,5 @@
 # Plan: SAWN site (project-1) — redesign "The Thread"
-Updated: 2026-12-06
+Updated: 2026-12-11
 
 ## Goal and success criteria
 The owner finds the site bloated and wants it professional but visually striking, with 3D and scroll transitions in the spirit of a cinematic reference site (not a copy of it).
@@ -19,6 +19,32 @@ One motif carries the whole page: **a single gold thread**, a woven ribbon of fi
 | 5 | `contact` | **Seal**: one closed ring | To safeguard |
 
 Interaction with meaning: opening or hovering a practice row lights its strand; the method step in view lights its arc.
+
+## Ten effects, one material (added 2026-12-11)
+The owner asked for a variant of each effect in a reference reel (ten website effects), blended into this language, with no safe fallbacks in the design. They are not ten add-ons: each is the same gold in another state, attached to something the page already says. The page now has seven chapters (the tunnel is chapter 2) and each palette colour takes the ground once: wine (the page), bone (Method), gold (Contact).
+
+| Reference effect | SAWN variant | Where |
+|---|---|---|
+| Liquid cursor reveal | A pool of liquid gold follows the pointer (wanders on touch); the headline inside it turns to wine. Metaballs traced with marching squares into `clip-path: path()` | Hero headline |
+| Particle assembly | A third of the Seal's particles leave the ring and set the logo's own calligraphy inside it (bitmap baked into `thread.js`) | Contact |
+| Agentic build | Four cursors named for the four practices carry About's blocks into place over guide lines, once | About |
+| 3D page flythrough | Method to Pathways is a camera move, not a morph: the ring rushes past the lens, the Ascent arrives from depth | Thread, chapters 4 to 5 |
+| Object click momentum | The thread can be grabbed and thrown; an underdamped spring (its tether) yanks it back. A tap flicks it | Thread, everywhere but the tunnel |
+| Hyperspace tunnel | A pinned stage (`#fourteen`, sticky, native scroll): the thread opens into a tube, the fourteen disciplines hang on its walls, the four practice names fly through the middle, a counter runs 01 to 14 | Between About and Practice |
+| 3D product flip | Launch, Transform, Accelerate are three boxes that turn over as they pass (bone face: the name; gold back: what it means); a click turns one by hand | Pathways |
+| Grain dissolve reveal | The page dissolves grain by grain into its twin in the other language (View Transitions); an opened practice row arrives the same way | Language switch, accordion |
+| Colour flood transition | A scalloped pool of gold spreads from the thread and becomes Contact's ground; text is wine and only readable once the paint is under it | Contact |
+| Brushstroke transition | One bone dry-brush stroke per Method step, swept in as the step scrolls up | Method |
+
+Rules that changed: "nothing else moves" no longer holds; the accent is also a ground (Contact) and a face (slab backs); on light grounds the tokens re-map to wine ink (`--soft #2E0A12`, `--muted #4A2028`, `--ray-accent #7A1226`), dark enough to vanish on the base until painted. Still true: no dependencies, native scrolling, no custom cursor, no overlays, one filled button.
+
+Layers, back to front: `.paint` (strokes in page coordinates, the fixed flood) > thread canvas > `main`. The thread is told where the paint is (`setInk`) and draws itself there in wine ink in a second pass.
+
+Thread API additions: `setTunnel(p)` travel down the tube; `setInk(top, bottom, x, y, r)` painted band and pool in viewport CSS px (r above 10000 = whole viewport); `hit(x, y)`, `grab()`, `drag(dx, dy)`, `release(vx, vy)` for the throw.
+
+Fallbacks: no scripts = flat page, bone and gold blocks, slabs as plain text, no tunnel. Reduced motion = the same plus static strokes and static thread forms. No WebGL2 = everything but the thread.
+
+Measured after the change (Chromium, built dist, EN and AR, the eight sizes of G2): build passes; no console or page errors; no horizontal overflow at any scroll position; hero fits one viewport; content parity 4/14/4/3/4/3/2; scripts 85KB, stylesheet 26KB. Looked at in screenshots: every effect at 1440x900 and 390x844 in both languages, plus reduced-motion, no-WebGL and no-script pages. Not re-run: G4 contrast audit by tool (new pairs were computed by hand, all above 5:1), G15 keyboard pass. Not verifiable here: frame rate on real hardware, Safari and Firefox (View Transitions and `overflow: clip` need Safari 18 / 16 or later; older browsers get an instant language switch).
 
 ## Remove (the bloat)
 Opening curtain; custom cursor and its labels (`cursor:none`); floating logo button ("buddy"); corner frame; grain overlay; logo veil; background pools, spotlight, vignette and the 2D vortex canvas with its "tattoo" text; overlay index menu; bottom HUD chapter counter and progress bar; values marquee; both pinned horizontal-scroll stages and their rails; ghost numerals; practice hover preview card; pathway glyph icons; the manifesto paragraph (it repeats the About statement); custom smooth scrolling; "(Est.)", "P—01" and "Fig." labels; outline-only text.
@@ -96,4 +122,4 @@ Frame rate on real hardware (headless Chromium renders WebGL in software), Firef
 - One fix round: the Convergence and Ascent forms were moved clear of the text column (now at or beyond 52% of the width).
 
 ## Next step
-Commit and push `claude/fix-website` when the user asks. Owner to try it on a real laptop and phone for frame rate.
+Owner to try branch `claude/ten-effects` on a real laptop and phone (frame rate, Safari), then merge to `main`.
